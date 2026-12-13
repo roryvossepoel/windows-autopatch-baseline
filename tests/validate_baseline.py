@@ -12,6 +12,16 @@ assert strategy["fixedPercentages"] is False
 assert strategy["minimumPilotDevices"] == 2
 assert all(r["targetPercent"] is None for r in rings)
 assert strategy["examplesAreNormative"] is False
+assert rings[0]["distribution"] == "dynamic-and-assigned"
+assert baseline["pilot"]["assignedITGroup"]["supplementsDynamicSelection"] is True
+assert baseline["pilot"]["assignedITGroup"]["excludedFromDynamicPool"] is True
+combined = strategy["combinedDistributionExample"]
+assert combined["normative"] is False
+assert combined["dynamicPoolSize"] == combined["totalUniqueEligibleDevices"] - sum(combined["assignedCounts"])
+assert sum(combined["percentages"]) == 100
+assert all(n * 100 == p * combined["dynamicPoolSize"] for n, p in zip(combined["nominalDynamicCounts"], combined["percentages"]))
+assert combined["totalRingCounts"] == [a + b for a, b in zip(combined["assignedCounts"], combined["nominalDynamicCounts"])]
+assert sum(combined["totalRingCounts"]) == combined["totalUniqueEligibleDevices"]
 for ex in strategy["examples"]:
     assert sum(ex["percentages"]) == 100
     assert sum(ex["nominalCounts"]) == ex["deviceCount"]

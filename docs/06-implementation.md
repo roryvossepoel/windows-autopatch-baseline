@@ -8,14 +8,14 @@ Perform the first deployment in a lab or limited pilot. The baseline is document
 
 - Confirm current Windows Autopatch licensing and tenant prerequisites, app-only authentication and device readiness.
 - Inventory existing update rings, quality policies, expedited deployments, feature policies and GPO/CSP configurations.
-- Prepare device-based source groups and a representative assigned pilot group. Avoid membership overlap.
+- Prepare device-based source groups and a dedicated assigned group containing selected IT workstations. Avoid conflicting assignments across deployment rings or Autopatch groups; the same selected IT devices may also belong to the dynamic source group.
 - Record the original configuration and approval/rollback process.
 
 ## Autopatch group
 
 1. Open Intune admin center > Tenant administration > Windows Autopatch > Autopatch groups.
 2. Create or edit the intended standard information-worker group. Add three custom deployment rings. Retain the built-in Test and Last rings; validate the intended empty membership.
-3. Select the dynamic source device groups and calculate the percentages based on fleet size and representative pilot and wider-validation populations. See [ring sizing](01-architecture.md#size-dependent-ring-distribution). Use an assigned pilot group if needed. Verify actual device counts.
+3. Select the dynamic source device groups and calculate the percentages based on fleet size and representative pilot and wider-validation populations. See [ring sizing](01-architecture.md#size-dependent-ring-distribution). Keep dynamic distribution enabled for Ring1. In its Assigned group column, choose Add group to ring and select the dedicated IT device group. The selected IT devices supplement the dynamic allocation and are excluded from the dynamic pool. Verify both the dynamic sample and assigned IT membership. See [recommended ring additions](01-architecture.md#recommended-ring-additions).
 4. The captured group enables Quality updates, Feature updates, Driver updates, Microsoft 365 apps updates and Microsoft Edge updates. See [other update workloads](09-other-update-workloads.md). Do not remove an existing workload without a migration plan.
 5. Configure the observed release schedule values in [update rings](02-update-rings.md). Verify the effective preset and detailed settings.
 6. Confirm scope tags and create/save. Verify generated Entra groups, generated Intune update rings and device registration/readiness.

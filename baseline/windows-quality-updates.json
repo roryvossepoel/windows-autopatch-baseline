@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "baselineVersion": "0.2.0-draft",
+  "baselineVersion": "0.3.0-draft",
   "status": "draft-configuration-partially-confirmed",
   "referenceOnly": true,
   "scope": "Managed Windows 11 information-worker devices",
@@ -16,7 +16,16 @@
     "minimumDevicesPerTenant": 2,
     "includeEverydayWorkstations": true,
     "includeWorkplaceAdministratorsWhereAvailable": true,
-    "status": "Operational requirement; no assigned pilot group visible in supplied example"
+    "status": "Recommended combined distribution; observed screenshot has no assigned pilot group; actual membership validation pending",
+    "assignedITGroup": {
+      "recommended": true,
+      "deviceBased": true,
+      "selection": "Representative subset of IT workstations",
+      "addedVia": "Autopatch group > Deployment rings and distribution > Assigned group > Add group to ring",
+      "exampleName": "AP-Windows-Ring1-IT",
+      "supplementsDynamicSelection": true,
+      "excludedFromDynamicPool": true
+    }
   },
   "commonSettings": {
     "automaticUpdateBehavior": "Automatically install and restart",
@@ -43,7 +52,7 @@
       "edgeChannel": "Stable",
       "role": "Pilot",
       "targetPercent": null,
-      "distribution": "tenant-specific",
+      "distribution": "dynamic-and-assigned",
       "qualityPolicy": {
         "name": "Windows Autopatch Quality Update Policy - Windows Autopatch - Ring1",
         "assigned": true,
@@ -69,7 +78,8 @@
             "deferralDays": 0
           }
         }
-      }
+      },
+      "assignedGroupRecommendation": "Selected IT workstations in addition to dynamic distribution"
     },
     {
       "name": "Ring2",
@@ -83,7 +93,7 @@
       "edgeChannel": "Stable",
       "role": "Early adopters",
       "targetPercent": null,
-      "distribution": "tenant-specific",
+      "distribution": "dynamic",
       "qualityPolicy": {
         "name": "Windows Autopatch Quality Update Policy - Windows Autopatch - Ring2",
         "assigned": true,
@@ -109,7 +119,8 @@
             "deferralDays": 1
           }
         }
-      }
+      },
+      "assignedGroupRecommendation": "None by default; optional targeted business validation"
     },
     {
       "name": "Ring3",
@@ -123,7 +134,7 @@
       "edgeChannel": "Stable",
       "role": "Production",
       "targetPercent": null,
-      "distribution": "tenant-specific",
+      "distribution": "dynamic",
       "qualityPolicy": {
         "name": "Windows Autopatch Quality Update Policy - Windows Autopatch - Ring3",
         "assigned": true,
@@ -149,7 +160,8 @@
             "deferralDays": 2
           }
         }
-      }
+      },
+      "assignedGroupRecommendation": "None by default"
     }
   ],
   "evidence": {
@@ -227,7 +239,32 @@
       "assignedGroups": [],
       "approximateDeviceCountAtCapture": 0
     },
-    "sizingThresholds": null
+    "sizingThresholds": null,
+    "combinedDistributionExample": {
+      "totalUniqueEligibleDevices": 1000,
+      "assignedCounts": [
+        20,
+        0,
+        0
+      ],
+      "dynamicPoolSize": 980,
+      "percentages": [
+        5,
+        15,
+        80
+      ],
+      "nominalDynamicCounts": [
+        49,
+        147,
+        784
+      ],
+      "totalRingCounts": [
+        69,
+        147,
+        784
+      ],
+      "normative": false
+    }
   },
   "systemRingSettings": [
     {

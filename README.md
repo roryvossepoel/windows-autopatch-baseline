@@ -2,7 +2,7 @@
 
 A practical reference configuration for Windows 11 quality updates with Microsoft Intune and Windows Autopatch. Designed for a fast, predictable rollout and a transparent end-user restart experience.
 
-> **Status: v0.2.0 draft — group and release schedule configuration observed in Intune; quality approval details and client behavior pending.** An independent community baseline, not an official Microsoft standard. Review the [validation plan](docs/08-validation.md) before deploying.
+> **Status: v0.3.0 draft — group and release schedule configuration observed in Intune; quality approval details and client behavior pending.** An independent community baseline, not an official Microsoft standard. Review the [validation plan](docs/08-validation.md) before deploying.
 
 ## At a glance
 
@@ -16,7 +16,7 @@ A practical reference configuration for Windows 11 quality updates with Microsof
 
 All timing values are in days. All rings use **Automatically install and restart**, **Not applicable** for install and restart option, and **Default notifications**.
 
-Three active rings are standard; their percentages are not. Determine the number of eligible devices, select representative pilot and wider-validation populations, then translate the intended counts into dynamic distribution percentages totaling 100%. The pilot operational minimum is two representative devices, including a daily-use workstation and workplace administrators' managed devices where available. See [ring sizing](docs/01-architecture.md#size-dependent-ring-distribution).
+Three active rings are standard; their percentages are not. Let Autopatch distribute eligible devices across all three active rings using percentages suited to the dynamic pool size. In addition, explicitly assign a representative subset of IT workstations to Ring1 using **Assigned group** in the Autopatch group. These devices are additional to the dynamically selected Ring1 devices, not part of the percentage calculation. Maintain at least two representative pilot devices per tenant, including a daily-use workstation. See [ring sizing](docs/01-architecture.md#size-dependent-ring-distribution) and [recommended ring additions](docs/01-architecture.md#recommended-ring-additions).
 
 The captured example shows 5/15/80 with no assigned groups and zero approximate devices in each ring. This is an example, not a mandatory split. Test and Last remain unused.
 
@@ -28,6 +28,7 @@ Three separate Windows quality update policies are assigned, one named for each 
 flowchart TD
   A[Entra ID device groups] --> B[Windows Autopatch group]
   B --> C1[Ring1: Pilot]
+  P[Assigned group: IT workstations] --> C1
   B --> C2[Ring2: Early adopters]
   B --> C3[Ring3: Production]
   C1 --> D[Autopatch-managed update ring policies]

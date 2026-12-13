@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0-draft — 2026-12-13
+
+Documented the recommended combination of dynamic distribution and explicitly assigned IT workstations in Ring1, including the exclusion of assigned devices from the dynamic pool, a worked example, per-ring membership recommendations and an implementation and validation checklist. No release schedule or quality approval settings changed.
+
 ## 0.2.0-draft — 2026-12-13
 
 Replaced fixed percentages with size- and representativeness-based ring sizing. Recorded the saved Autopatch group and observed release schedules for all five rings, driver approvals, feature target, Edge channels and Microsoft 365 Apps channel. Distinguished observed settings from unconfirmed quality policy approvals and client policy details. Added illustrative sizing examples and updated validation checks. No tenant-specific group names or screenshots published.
