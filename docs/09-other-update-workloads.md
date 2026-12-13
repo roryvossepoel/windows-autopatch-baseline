@@ -2,11 +2,11 @@
 
 [Home](../README.md)
 
-Observed Autopatch group settings, captured on 2026-12-13. These workloads are enabled alongside quality updates. Timing and update target choices should be reviewed independently of the size-dependent ring distribution.
+The baseline recommends enabling all five update types, including feature, driver, Microsoft 365 Apps and Microsoft Edge updates alongside Windows quality updates. The settings below reflect the supplied configuration captured on 2026-12-13 and subsequently confirmed baseline choices. Timing and update target choices should be reviewed independently of the size-dependent ring distribution. Detailed settings not yet provided remain pending.
 
 ## Driver updates
 
-All five rings use **Automatically approve** for recommended drivers. Other drivers can be approved manually.
+**Baseline recommendation:** In **Deployment settings > Driver updates**, select **Automatically approve** for all five rings. This applies to recommended drivers; other drivers can be approved manually. The configured driver deferral remains applicable. Test and Last are configured for completeness but remain empty.
 
 | Ring | Approval method | Deferral | Shared quality/driver deadline | Shared grace period |
 |---|---|---:|---:|---:|
@@ -36,6 +36,8 @@ Current observed target: **Windows 11, version 25H2**. This is a version-specifi
 
 ## Microsoft Edge updates
 
+**Baseline recommendation:** Keep Microsoft Edge on **Stable** across Ring1, Ring2 and Ring3. Pilot and early-adopter devices use the same production browser channel as the rest of the organization; a preview browser channel is not part of this design for active devices.
+
 | Ring | Channel |
 |---|---|
 | Test | Beta |
@@ -44,6 +46,6 @@ Current observed target: **Windows 11, version 25H2**. This is a version-specifi
 | Ring3 | Stable |
 | Last | Stable |
 
-Test and Last remain unpopulated in the intended design. Stable is therefore the channel for all three active rings.
+The table retains the previously observed settings for the two unused built-in rings for completeness (Test: Beta; Last: Stable). They have no device assignments. Stable is the required channel for all three active rings. The unused Test ring's channel is not a requirement for any endpoint.
 
 Source: [Autopatch group policies](https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-groups-policies).

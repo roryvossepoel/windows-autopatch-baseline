@@ -43,7 +43,19 @@ flowchart TD
 
 The saved group captured on 2026-12-13 uses 5%, 15% and 80% with no assigned groups. All approximate device counts were zero at capture. This confirms the saved group design, not actual device distribution. The percentages are not a normative baseline. The source group is tenant-specific and is intentionally not named here.
 
-The five enabled update types are Quality updates, Feature updates, Driver updates, Microsoft 365 apps updates and Microsoft Edge updates. See [other update workloads](09-other-update-workloads.md).
+### Update types
+
+Enable all five update types in the Autopatch group. This is an explicit baseline recommendation, not an optional extension.
+
+| Update type | Baseline selection |
+|---|---|
+| Quality updates | Enabled (preselected in the wizard) |
+| Feature updates | Enabled |
+| Driver updates | Enabled |
+| Microsoft 365 apps updates | Enabled |
+| Microsoft Edge updates | Enabled |
+
+Set driver approval to **Automatically approve** for every ring. Use Microsoft Edge **Stable** for all active rings. See [other update workloads](09-other-update-workloads.md) for the corresponding deployment settings.
 
 ### Test and Last — deliberately unused
 

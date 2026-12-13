@@ -25,6 +25,24 @@ The captured example shows 5/15/80 with no assigned groups and zero approximate 
 
 Three separate Windows quality update policies are assigned, one named for each active ring, with Hotpatch enabled. Approval modes, cloud deferrals and exact group assignments await detailed evidence. The client ring deferrals above are not confirmed cloud quality deferrals.
 
+## Update types
+
+Enable all five update types in the Windows Autopatch group.
+
+| Update type | Baseline selection |
+|---|---|
+| Quality updates | Enabled (preselected in the wizard) |
+| Feature updates | Enabled |
+| Driver updates | Enabled |
+| Microsoft 365 apps updates | Enabled |
+| Microsoft Edge updates | Enabled |
+
+For driver updates, select **Automatically approve** in every deployment ring. This setting applies to recommended drivers. Other drivers can be approved manually when needed. The separate driver deferrals in the release schedule remain applicable.
+
+For Microsoft Edge updates, select **Stable** for Ring1, Ring2 and Ring3. All devices in the active rings remain on the production channel; deployment rings do not require a separate Edge preview channel. Test and Last remain unused.
+
+The baseline uses Windows Autopatch to manage all five workloads. Each workload has its own applicable deployment settings; selecting an update type does not imply identical release timing or restart behavior. See [other update workloads](docs/09-other-update-workloads.md).
+
 ## Architecture
 
 ```mermaid
@@ -67,7 +85,7 @@ The [machine-readable baseline](baseline/windows-quality-updates.json) is a refe
 
 ## Scope
 
-Standard managed Windows 11 information-worker devices: monthly quality updates, supported .NET Framework updates, out-of-band releases, Hotpatch and Quick machine recovery approvals. The group also enables feature, driver, Microsoft 365 Apps and Edge updates. Their observed settings are recorded separately from the primary quality-update design. The current feature target (25H2) is version-dependent. Windows Server, Windows 10 ESU and special-purpose devices require separate designs.
+Standard managed Windows 11 information-worker devices: monthly quality updates, supported .NET Framework updates, out-of-band releases, Hotpatch and Quick machine recovery approvals. Feature, driver, Microsoft 365 Apps and Edge updates are also enabled as part of the recommended baseline. Their deployment settings are documented separately from the quality-update design. The current feature target (25H2) is version-dependent. Windows Server, Windows 10 ESU and special-purpose devices require separate designs.
 
 ## Contributing
 

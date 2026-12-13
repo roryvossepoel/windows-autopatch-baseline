@@ -7,6 +7,11 @@ baseline = json.loads((ROOT / "baseline/windows-quality-updates.json").read_text
 rings = baseline["rings"]
 strategy = baseline["distributionStrategy"]
 assert baseline["referenceOnly"] is True
+assert baseline["autopatchGroup"]["enabledUpdateTypes"] == ["Quality updates", "Feature updates", "Driver updates", "Microsoft 365 apps updates", "Microsoft Edge updates"]
+assert baseline["autopatchGroup"]["driverApprovalRecommendation"]["method"] == "Automatically approve"
+assert baseline["autopatchGroup"]["driverApprovalRecommendation"]["appliesTo"] == ["Test", "Ring1", "Ring2", "Ring3", "Last"]
+assert baseline["autopatchGroup"]["edgeChannelRecommendation"]["channel"] == "Stable"
+assert all(r["edgeChannel"] == "Stable" for r in rings)
 assert [r["name"] for r in rings] == ["Ring1", "Ring2", "Ring3"]
 assert strategy["fixedPercentages"] is False
 assert strategy["minimumPilotDevices"] == 2

@@ -180,7 +180,30 @@
       "Driver updates",
       "Microsoft 365 apps updates",
       "Microsoft Edge updates"
-    ]
+    ],
+    "updateTypeSelectionStatus": "confirmed-baseline-recommendation",
+    "driverApprovalRecommendation": {
+      "method": "Automatically approve",
+      "scope": "Recommended drivers",
+      "appliesTo": [
+        "Test",
+        "Ring1",
+        "Ring2",
+        "Ring3",
+        "Last"
+      ],
+      "status": "confirmed-baseline-recommendation"
+    },
+    "edgeChannelRecommendation": {
+      "channel": "Stable",
+      "appliesTo": [
+        "Ring1",
+        "Ring2",
+        "Ring3"
+      ],
+      "status": "confirmed-baseline-recommendation",
+      "unusedRingChannels": "Recorded for completeness; not endpoint requirements"
+    }
   },
   "distributionStrategy": {
     "mode": "size-and-representativeness-based",
