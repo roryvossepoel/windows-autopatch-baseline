@@ -22,3 +22,12 @@ Reference review: 2026-12-13. Microsoft documentation evolves; verify current po
 
 - [Configure Windows feature update policies](https://learn.microsoft.com/en-us/intune/device-updates/windows/configure-feature-update-policy)
 - [Manage Windows feature updates](https://learn.microsoft.com/en-us/intune/device-updates/windows/manage-feature-updates)
+
+## Additional release and workload references
+
+- [Windows 11 release information and actual Hotpatch calendar](https://learn.microsoft.com/windows/release-health/windows11-release-information)
+- [Configure Windows driver update policies](https://learn.microsoft.com/en-us/intune/device-updates/windows/configure-driver-update-policy)
+- [Manage Windows driver updates](https://learn.microsoft.com/en-us/intune/device-updates/windows/manage-driver-updates)
+- [Microsoft 365 Apps updates in Windows Autopatch](https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/manage/windows-autopatch-microsoft-365-apps-enterprise)
+- [Microsoft Edge release schedule](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-release-schedule)
+- [Microsoft Edge lifecycle](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-support-lifecycle)

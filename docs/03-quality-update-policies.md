@@ -25,6 +25,8 @@ Non-security OOB approval is a draft decision: the same manual-review principle 
 
 ## Update types
 
+For a standalone explanation of each update type, the release cadence, the normal Hotpatch calendar, the difference between security and non-security OOB updates, and the practical user experience, see [Understanding update types](11-understanding-update-types.md). The approval matrix above is a proposed configuration, not a description of the Microsoft release cycle.
+
 | Type | Typical release cadence | Restart behavior |
 |---|---|---|
 | Monthly OS security (B) | Second Tuesday of each month | Standard cumulative releases generally require restart. |

@@ -2,7 +2,7 @@
 
 [Home](../README.md)
 
-The baseline recommends enabling all five update types, including feature, driver, Microsoft 365 Apps and Microsoft Edge updates alongside Windows quality updates. The settings below reflect the supplied configuration captured on 2026-12-13 and subsequently confirmed baseline choices. Timing and update target choices should be reviewed independently of the size-dependent ring distribution. Detailed settings not yet provided remain pending.
+The baseline recommends enabling all five update types, including feature, driver, Microsoft 365 Apps and Microsoft Edge updates alongside Windows quality updates. The settings below reflect the supplied configuration captured on 2026-12-13 and subsequently confirmed baseline choices. Timing and update target choices should be reviewed independently of the size-dependent ring distribution. Detailed settings not yet provided remain pending. For background on what each workload updates, its release cycle and user impact, see [Understanding update types](11-understanding-update-types.md).
 
 ## Driver updates
 
@@ -16,7 +16,7 @@ The baseline recommends enabling all five update types, including feature, drive
 | Ring3 | Automatic | 2 | 1 | 2 |
 | Last | Automatic | 10 | 5 | 2 |
 
-Values are in days. Ring1 and Ring2 have the same driver deferral; no separate driver validation interval is implied.
+Values are in days. Ring1 and Ring2 have the same driver deferral; no separate driver validation interval is implied. For automatic driver approval, the deferral starts when the recommended driver is added to the relevant policy, not on the OEM's publication date or Patch Tuesday. See [Configure Windows driver update policies](https://learn.microsoft.com/en-us/intune/device-updates/windows/configure-driver-update-policy).
 
 ## Feature updates
 

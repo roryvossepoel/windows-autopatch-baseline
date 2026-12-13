@@ -2,7 +2,7 @@
 
 ## 0.4.0-draft — 2026-12-13
 
-Recommended assigned business workstations for Ring2, in addition to dynamic distribution. Documented active participation and immediate issue reporting for both early rings. Added reusable English invitation emails and updated the combined distribution example, implementation and validation guidance. Confirmed all five Autopatch update types as recommended, automatic approval of recommended drivers in all rings, and the Microsoft Edge Stable channel for every active ring. Confirmed fixed, supported feature update targets and a separate custom feature update release for controlled version upgrades. Clarified that devices below the target remain eligible for automatic upgrades to the approved version. No update timing settings changed.
+Recommended assigned business workstations for Ring2, in addition to dynamic distribution. Documented active participation and immediate issue reporting for both early rings. Added reusable English invitation emails and updated the combined distribution example, implementation and validation guidance. Confirmed all five Autopatch update types as recommended, automatic approval of recommended drivers in all rings, and the Microsoft Edge Stable channel for every active ring. Confirmed fixed, supported feature update targets and a separate custom feature update release for controlled version upgrades. Clarified that devices below the target remain eligible for automatic upgrades to the approved version. Added a standalone, source-linked guide to update types, release cycles, policy ownership, Hotpatch baselines and end-user impact. No update timing settings changed.
 
 ## 0.3.0-draft — 2026-12-13
 

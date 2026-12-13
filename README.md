@@ -29,6 +29,8 @@ Three separate Windows quality update policies are assigned, one named for each 
 
 Enable all five update types in the Windows Autopatch group.
 
+**New to Windows servicing?** Start with [Understanding update types](docs/11-understanding-update-types.md) for a plain-language explanation of each update, its release cadence, the governing policy, restart requirements and the end-user experience.
+
 | Update type | Baseline selection |
 |---|---|
 | Quality updates | Enabled (preselected in the wizard) |
@@ -71,6 +73,7 @@ Cloud quality update policies govern release approvals and availability. Update 
 
 | Guide | Purpose |
 |---|---|
+| [Understanding update types](docs/11-understanding-update-types.md) | Start here: release categories, servicing methods, policy ownership and user impact |
 | [Architecture and groups](docs/01-architecture.md) | Components, scope, assignments and distribution |
 | [Update ring settings](docs/02-update-rings.md) | Settings, definitions and policy precedence |
 | [Quality update policies](docs/03-quality-update-policies.md) | Approvals, .NET Framework, Hotpatch, OOB and QMR |
