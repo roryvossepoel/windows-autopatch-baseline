@@ -6,13 +6,16 @@ A practical reference configuration for Windows 11 quality updates with Microsof
 
 ## At a glance
 
+> [!IMPORTANT]
+> **Only Ring1, Ring2 and Ring3 are used.** Test and Last are retained as built-in Autopatch rings but deliberately remain empty. Do not assign device groups to them. All dynamic distribution is allocated to the three active rings, and selected IT workstations are assigned to Ring1 in addition.
+
 | Ring | Dynamic share | Client quality deferral | Driver deferral | Quality/driver deadline | Grace period |
 |---|---:|---:|---:|---:|---:|
-| Test | — | 0 | 0 | 1 | 0 |
+| Test (unused) | — | 0 | 0 | 1 | 0 |
 | Ring1 — Pilot | Size-dependent | 0 | 1 | 1 | 1 |
 | Ring2 — Early adopters | Size-dependent | 1 | 1 | 1 | 1 |
 | Ring3 — Production | Remainder | 2 | 2 | 1 | 2 |
-| Last | — | 10 | 10 | 5 | 2 |
+| Last (unused) | — | 10 | 10 | 5 | 2 |
 
 All timing values are in days. All rings use **Automatically install and restart**, **Not applicable** for install and restart option, and **Default notifications**.
 

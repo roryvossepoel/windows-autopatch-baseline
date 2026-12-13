@@ -14,7 +14,7 @@ Perform the first deployment in a lab or limited pilot. The baseline is document
 ## Autopatch group
 
 1. Open Intune admin center > Tenant administration > Windows Autopatch > Autopatch groups.
-2. Create or edit the intended standard information-worker group. Add three custom deployment rings. Retain the built-in Test and Last rings; validate the intended empty membership.
+2. Create or edit the intended standard information-worker group. Add three custom deployment rings. Retain the built-in Test and Last rings, but do not use them: leave Assigned group set to None for both and confirm zero devices in each after registration. Do not allocate any dynamic distribution to them. Only Ring1, Ring2 and Ring3 are active.
 3. Select the dynamic source device groups and calculate the percentages based on fleet size and representative pilot and wider-validation populations. See [ring sizing](01-architecture.md#size-dependent-ring-distribution). Keep dynamic distribution enabled for Ring1. In its Assigned group column, choose Add group to ring and select the dedicated IT device group. The selected IT devices supplement the dynamic allocation and are excluded from the dynamic pool. Verify both the dynamic sample and assigned IT membership. See [recommended ring additions](01-architecture.md#recommended-ring-additions).
 4. The captured group enables Quality updates, Feature updates, Driver updates, Microsoft 365 apps updates and Microsoft Edge updates. See [other update workloads](09-other-update-workloads.md). Do not remove an existing workload without a migration plan.
 5. Configure the observed release schedule values in [update rings](02-update-rings.md). Verify the effective preset and detailed settings.

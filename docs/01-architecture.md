@@ -44,7 +44,9 @@ The saved group captured on 2026-12-13 uses 5%, 15% and 80% with no assigned gro
 
 The five enabled update types are Quality updates, Feature updates, Driver updates, Microsoft 365 apps updates and Microsoft Edge updates. See [other update workloads](09-other-update-workloads.md).
 
-Keep the two built-in rings without assigned groups, as shown in the saved configuration.
+### Test and Last — deliberately unused
+
+This baseline uses exactly three active deployment rings: Ring1, Ring2 and Ring3. Retain the built-in Test and Last rings and their generated policies, but leave both rings empty. Set their Assigned group to None; dynamic group distribution is not applicable. Do not include them in the percentage calculation. Ring1 is the pilot ring, so a separate Test population is unnecessary in this design. Ring3 is the final production wave, so a separate Last population is not used. Verify that both built-in rings have zero devices after registration and during routine membership reviews. Their release schedules are recorded for completeness, not as additional rollout waves.
 
 ## Size-dependent ring distribution
 

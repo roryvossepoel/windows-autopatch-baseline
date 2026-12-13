@@ -2,7 +2,7 @@
 
 ## 0.3.0-draft — 2026-12-13
 
-Documented the recommended combination of dynamic distribution and explicitly assigned IT workstations in Ring1, including the exclusion of assigned devices from the dynamic pool, a worked example, per-ring membership recommendations and an implementation and validation checklist. No release schedule or quality approval settings changed.
+Documented the recommended combination of dynamic distribution and explicitly assigned IT workstations in Ring1, including the exclusion of assigned devices from the dynamic pool, a worked example, per-ring membership recommendations and an implementation and validation checklist. Explicitly highlighted that Test and Last remain unused and must have no assigned device groups. No release schedule or quality approval settings changed.
 
 ## 0.2.0-draft — 2026-12-13
 
