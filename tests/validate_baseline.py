@@ -1,31 +1,38 @@
-"""Check internal consistency only; no connection to Intune."""
+"""Check consistency of the reference manifest; no Intune connection."""
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 baseline = json.loads((ROOT / "baseline/windows-quality-updates.json").read_text())
 rings = baseline["rings"]
+strategy = baseline["distributionStrategy"]
 assert baseline["referenceOnly"] is True
-assert len(rings) == 3
-assert [r["targetPercent"] for r in rings] == [5, 15, 80]
-assert sum(r["targetPercent"] for r in rings) == 100
+assert [r["name"] for r in rings] == ["Ring1", "Ring2", "Ring3"]
+assert strategy["fixedPercentages"] is False
+assert strategy["minimumPilotDevices"] == 2
+assert all(r["targetPercent"] is None for r in rings)
+assert strategy["examplesAreNormative"] is False
+for ex in strategy["examples"]:
+    assert sum(ex["percentages"]) == 100
+    assert sum(ex["nominalCounts"]) == ex["deviceCount"]
+    assert ex["nominalCounts"][0] >= strategy["minimumPilotDevices"]
+    assert all(n * 100 == p * ex["deviceCount"]
+               for p, n in zip(ex["percentages"], ex["nominalCounts"]))
 assert [r["qualityDeferralDays"] for r in rings] == [0, 1, 2]
+assert [r["driverDeferralDays"] for r in rings] == [1, 1, 2]
 assert [r["qualityDeadlineDays"] for r in rings] == [1, 1, 1]
 assert [r["qualityGraceDays"] for r in rings] == [1, 1, 2]
-for r in rings:
-    assert r["autoRestartBeforeDeadline"]
-    assert r["hotpatch"] == "allow"
-    for category in ("monthlySecurity", "outOfBandSecurity", "quickMachineRecovery"):
-        assert r["approvals"][category]["mode"] == "automatic"
-        assert r["approvals"][category]["deferralDays"] == r["qualityDeferralDays"]
-    for category in ("monthlyNonSecurityPreview", "outOfBandNonSecurity"):
-        assert r["approvals"][category]["mode"] == "manual"
-    d = r["qualityDeferralDays"]
-    deadline = d + r["qualityDeadlineDays"]
-    assert max(deadline, deadline + r["qualityGraceDays"]) == d + 1 + r["qualityGraceDays"]
+assert all(r["featureDeferralDays"] == 0 and r["featureDeadlineDays"] == 5 for r in rings)
+assert [r["featureGraceDays"] for r in rings] == [1, 1, 2]
+assert all(r["qualityPolicy"]["hotpatchEnabled"] and r["qualityPolicy"]["approvals"] is None for r in rings)
+assert [r["name"] for r in baseline["systemRingSettings"]] == ["Test", "Last"]
+assert [r["qualityDeferralDays"] for r in baseline["systemRingSettings"]] == [0, 10]
+assert [r["driverDeferralDays"] for r in baseline["systemRingSettings"]] == [0, 10]
+assert [r["qualityDeadlineDays"] for r in baseline["systemRingSettings"]] == [1, 5]
+assert [r["qualityGraceDays"] for r in baseline["systemRingSettings"]] == [0, 2]
 assert [r["qualityDeferralDays"] + r["qualityDeadlineDays"] + r["qualityGraceDays"] for r in rings] == [2, 3, 5]
-assert max(2 + 1, 2 + 2) == 4  # Ring 3, immediate install
-assert max(6 + 1, 6 + 2) == 8  # Ring 3, late discovery
-for path in ("README.md", "CHANGELOG.md", "CONTRIBUTING.md", "docs/sources.md"):
+assert max(2 + 1, 2 + 2) == 4
+assert max(6 + 1, 6 + 2) == 8
+for path in ("README.md", "CHANGELOG.md", "CONTRIBUTING.md", "docs/sources.md", "docs/09-other-update-workloads.md"):
     assert (ROOT / path).is_file()
-print("Baseline consistency checks passed; tenant validation is still required.")
+print("Baseline consistency checks passed; detailed policy and tenant validation still required.")

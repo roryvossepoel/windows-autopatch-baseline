@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "baselineVersion": "0.1.0-draft",
-  "status": "draft-not-tenant-validated",
+  "baselineVersion": "0.2.0-draft",
+  "status": "draft-configuration-partially-confirmed",
   "referenceOnly": true,
   "scope": "Managed Windows 11 information-worker devices",
   "systemRings": {
@@ -10,113 +10,253 @@
       "Last"
     ],
     "intendedPopulation": 0,
-    "validation": "pending"
+    "validation": "Saved group configuration observed without assigned groups; populated tenant distribution pending"
   },
   "pilot": {
     "minimumDevicesPerTenant": 2,
     "includeEverydayWorkstations": true,
-    "includeWorkplaceAdministratorsWhereAvailable": true
+    "includeWorkplaceAdministratorsWhereAvailable": true,
+    "status": "Operational requirement; no assigned pilot group visible in supplied example"
   },
   "commonSettings": {
-    "releaseSchedulePreset": "Information worker",
-    "activeHours": "dynamic (proposed; verify effective preset)",
-    "notifications": "Windows default (proposed)",
-    "automaticUpdateBehavior": "verify effective preset",
-    "featureUpdates": "separate baseline"
+    "automaticUpdateBehavior": "Automatically install and restart",
+    "installAndRestartOption": "Not applicable",
+    "notifications": "Default notifications",
+    "releaseSchedulePreset": null,
+    "activeHours": null,
+    "autoRestartBeforeDeadline": null,
+    "driverApproval": "Automatically approve recommended drivers",
+    "featureUpdateTargetVersion": "Windows 11, version 25H2",
+    "microsoft365AppsChannel": "Monthly Enterprise Channel",
+    "microsoft365AppsSchedule": null
   },
   "rings": [
     {
-      "name": "Ring 1",
-      "role": "Pilot",
-      "targetPercent": 5,
+      "name": "Ring1",
       "qualityDeferralDays": 0,
+      "driverDeferralDays": 1,
       "qualityDeadlineDays": 1,
       "qualityGraceDays": 1,
-      "distribution": "dynamic-and-assigned",
-      "autoRestartBeforeDeadline": true,
-      "hotpatch": "allow",
-      "approvals": {
-        "monthlySecurity": {
-          "mode": "automatic",
-          "deferralDays": 0
-        },
-        "monthlyNonSecurityPreview": {
-          "mode": "manual"
-        },
-        "outOfBandSecurity": {
-          "mode": "automatic",
-          "deferralDays": 0
-        },
-        "outOfBandNonSecurity": {
-          "mode": "manual"
-        },
-        "quickMachineRecovery": {
-          "mode": "automatic",
-          "deferralDays": 0
+      "featureDeferralDays": 0,
+      "featureDeadlineDays": 5,
+      "featureGraceDays": 1,
+      "edgeChannel": "Stable",
+      "role": "Pilot",
+      "targetPercent": null,
+      "distribution": "tenant-specific",
+      "qualityPolicy": {
+        "name": "Windows Autopatch Quality Update Policy - Windows Autopatch - Ring1",
+        "assigned": true,
+        "hotpatchEnabled": true,
+        "approvals": null,
+        "proposedApprovals": {
+          "monthlySecurity": {
+            "mode": "automatic",
+            "deferralDays": 0
+          },
+          "monthlyNonSecurityPreview": {
+            "mode": "manual"
+          },
+          "outOfBandSecurity": {
+            "mode": "automatic",
+            "deferralDays": 0
+          },
+          "outOfBandNonSecurity": {
+            "mode": "manual"
+          },
+          "quickMachineRecovery": {
+            "mode": "automatic",
+            "deferralDays": 0
+          }
         }
       }
     },
     {
-      "name": "Ring 2",
-      "role": "Early adopters",
-      "targetPercent": 15,
+      "name": "Ring2",
       "qualityDeferralDays": 1,
+      "driverDeferralDays": 1,
       "qualityDeadlineDays": 1,
       "qualityGraceDays": 1,
-      "distribution": "dynamic",
-      "autoRestartBeforeDeadline": true,
-      "hotpatch": "allow",
-      "approvals": {
-        "monthlySecurity": {
-          "mode": "automatic",
-          "deferralDays": 1
-        },
-        "monthlyNonSecurityPreview": {
-          "mode": "manual"
-        },
-        "outOfBandSecurity": {
-          "mode": "automatic",
-          "deferralDays": 1
-        },
-        "outOfBandNonSecurity": {
-          "mode": "manual"
-        },
-        "quickMachineRecovery": {
-          "mode": "automatic",
-          "deferralDays": 1
+      "featureDeferralDays": 0,
+      "featureDeadlineDays": 5,
+      "featureGraceDays": 1,
+      "edgeChannel": "Stable",
+      "role": "Early adopters",
+      "targetPercent": null,
+      "distribution": "tenant-specific",
+      "qualityPolicy": {
+        "name": "Windows Autopatch Quality Update Policy - Windows Autopatch - Ring2",
+        "assigned": true,
+        "hotpatchEnabled": true,
+        "approvals": null,
+        "proposedApprovals": {
+          "monthlySecurity": {
+            "mode": "automatic",
+            "deferralDays": 1
+          },
+          "monthlyNonSecurityPreview": {
+            "mode": "manual"
+          },
+          "outOfBandSecurity": {
+            "mode": "automatic",
+            "deferralDays": 1
+          },
+          "outOfBandNonSecurity": {
+            "mode": "manual"
+          },
+          "quickMachineRecovery": {
+            "mode": "automatic",
+            "deferralDays": 1
+          }
         }
       }
     },
     {
-      "name": "Ring 3",
-      "role": "Production",
-      "targetPercent": 80,
+      "name": "Ring3",
       "qualityDeferralDays": 2,
+      "driverDeferralDays": 2,
       "qualityDeadlineDays": 1,
       "qualityGraceDays": 2,
-      "distribution": "dynamic",
-      "autoRestartBeforeDeadline": true,
-      "hotpatch": "allow",
-      "approvals": {
-        "monthlySecurity": {
-          "mode": "automatic",
-          "deferralDays": 2
-        },
-        "monthlyNonSecurityPreview": {
-          "mode": "manual"
-        },
-        "outOfBandSecurity": {
-          "mode": "automatic",
-          "deferralDays": 2
-        },
-        "outOfBandNonSecurity": {
-          "mode": "manual"
-        },
-        "quickMachineRecovery": {
-          "mode": "automatic",
-          "deferralDays": 2
+      "featureDeferralDays": 0,
+      "featureDeadlineDays": 5,
+      "featureGraceDays": 2,
+      "edgeChannel": "Stable",
+      "role": "Production",
+      "targetPercent": null,
+      "distribution": "tenant-specific",
+      "qualityPolicy": {
+        "name": "Windows Autopatch Quality Update Policy - Windows Autopatch - Ring3",
+        "assigned": true,
+        "hotpatchEnabled": true,
+        "approvals": null,
+        "proposedApprovals": {
+          "monthlySecurity": {
+            "mode": "automatic",
+            "deferralDays": 2
+          },
+          "monthlyNonSecurityPreview": {
+            "mode": "manual"
+          },
+          "outOfBandSecurity": {
+            "mode": "automatic",
+            "deferralDays": 2
+          },
+          "outOfBandNonSecurity": {
+            "mode": "manual"
+          },
+          "quickMachineRecovery": {
+            "mode": "automatic",
+            "deferralDays": 2
+          }
         }
       }
+    }
+  ],
+  "evidence": {
+    "configurationObservedOn": "2026-12-13",
+    "source": "Sanitized transcription of supplied Intune screenshots",
+    "deviceBehaviorValidated": false,
+    "approximateDeviceCountAtCapture": 0,
+    "qualityApprovalDetailsConfirmed": false
+  },
+  "autopatchGroup": {
+    "name": "Windows Autopatch",
+    "sourceGroup": "Tenant-specific Entra ID device group",
+    "enabledUpdateTypes": [
+      "Quality updates",
+      "Feature updates",
+      "Driver updates",
+      "Microsoft 365 apps updates",
+      "Microsoft Edge updates"
+    ]
+  },
+  "distributionStrategy": {
+    "mode": "size-and-representativeness-based",
+    "fixedPercentages": false,
+    "minimumPilotDevices": 2,
+    "requiredTotalDynamicPercent": 100,
+    "examplesAreNormative": false,
+    "examples": [
+      {
+        "deviceCount": 20,
+        "percentages": [
+          10,
+          20,
+          70
+        ],
+        "nominalCounts": [
+          2,
+          4,
+          14
+        ]
+      },
+      {
+        "deviceCount": 100,
+        "percentages": [
+          5,
+          15,
+          80
+        ],
+        "nominalCounts": [
+          5,
+          15,
+          80
+        ]
+      },
+      {
+        "deviceCount": 1000,
+        "percentages": [
+          2,
+          8,
+          90
+        ],
+        "nominalCounts": [
+          20,
+          80,
+          900
+        ]
+      }
+    ],
+    "observedConfiguration": {
+      "percentages": [
+        5,
+        15,
+        80
+      ],
+      "deviceCount": null,
+      "assignedGroups": [],
+      "approximateDeviceCountAtCapture": 0
+    },
+    "sizingThresholds": null
+  },
+  "systemRingSettings": [
+    {
+      "name": "Test",
+      "qualityDeferralDays": 0,
+      "driverDeferralDays": 0,
+      "qualityDeadlineDays": 1,
+      "qualityGraceDays": 0,
+      "featureDeferralDays": 0,
+      "featureDeadlineDays": 5,
+      "featureGraceDays": 0,
+      "edgeChannel": "Beta",
+      "assignedGroup": null,
+      "targetPercent": null,
+      "qualityPolicy": null
+    },
+    {
+      "name": "Last",
+      "qualityDeferralDays": 10,
+      "driverDeferralDays": 10,
+      "qualityDeadlineDays": 5,
+      "qualityGraceDays": 2,
+      "featureDeferralDays": 0,
+      "featureDeadlineDays": 5,
+      "featureGraceDays": 2,
+      "edgeChannel": "Stable",
+      "assignedGroup": null,
+      "targetPercent": null,
+      "qualityPolicy": null
     }
   ]
 }

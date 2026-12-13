@@ -17,3 +17,5 @@ Reference review: 2026-12-13. Microsoft documentation evolves; verify current po
 - [Quick machine recovery](https://learn.microsoft.com/windows/configuration/quick-machine-recovery)
 - [Autopatch QMR approvals](https://learn.microsoft.com/windows/deployment/windows-autopatch/monitor/windows-autopatch-quick-machine-recovery-updates)
 - [Windows release health](https://learn.microsoft.com/windows/release-health/)
+
+- [Register devices with Autopatch groups — dynamic pool and rounding](https://learn.microsoft.com/windows/deployment/windows-autopatch/deploy/windows-autopatch-register-devices)

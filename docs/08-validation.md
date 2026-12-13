@@ -2,13 +2,13 @@
 
 [Home](../README.md)
 
-**All tenant and device tests are pending in v0.1.0 draft.** Reference documentation and local configuration checks are not a substitute for deployment evidence.
+**Saved group and release schedules have been observed in Intune; runtime and detailed quality policy tests are pending in v0.2.0 draft.** Reference documentation and local configuration checks are not a substitute for deployment evidence.
 
 | ID | Test | Expected evidence |
 |---|---|---|
-| A01 | Create three custom rings and retain Test/Last with zero devices | Saved group and membership report; verify supported composition |
-| A02 | Distribute devices and assign pilot workstations | Actual 5/15/80 dynamic targets, at least two representative pilot devices, no unintended overlaps |
-| A03 | Check generated update ring settings | Full settings export or screenshots for all rings; compare against baseline |
+| A01 | Create three custom rings and retain Test/Last with zero devices | Saved group without Test/Last assigned groups observed; verify actual membership after registration |
+| A02 | Distribute devices and assign pilot workstations | Tenant-specific dynamic targets totaling 100%, at least two representative pilot devices, wider validation and production populations, no unintended overlaps |
+| A03 | Check generated update ring settings | Release schedules observed; detailed generated settings, active hours and early-restart flag pending |
 | Q01 | Assign per-ring cloud quality policies | One effective policy per device, matching target group and approvals |
 | Q02 | Compare cloud and client deferrals | Cloud timing wins for supported releases; no additive delay |
 | Q03 | Validate .NET Framework handling | Supported releases follow cloud policy; 3.5 follows client settings |

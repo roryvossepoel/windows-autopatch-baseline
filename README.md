@@ -2,26 +2,34 @@
 
 A practical reference configuration for Windows 11 quality updates with Microsoft Intune and Windows Autopatch. Designed for a fast, predictable rollout and a transparent end-user restart experience.
 
-> **Status: v0.1.0 draft — not tenant-validated.** An independent community baseline, not an official Microsoft standard. Review the [validation plan](docs/08-validation.md) before deploying.
+> **Status: v0.2.0 draft — group and release schedule configuration observed in Intune; quality approval details and client behavior pending.** An independent community baseline, not an official Microsoft standard. Review the [validation plan](docs/08-validation.md) before deploying.
 
 ## At a glance
 
-| Active ring | Target share | Quality deferral | Quality deadline | Grace period | Auto restart before deadline |
-|---|---:|---:|---:|---:|---|
-| Ring 1 — Pilot | 5% | 0 days | 1 day | 1 day | Yes |
-| Ring 2 — Early adopters | 15% | 1 day | 1 day | 1 day | Yes |
-| Ring 3 — Production | 80% | 2 days | 1 day | 2 days | Yes |
+| Ring | Dynamic share | Client quality deferral | Driver deferral | Quality/driver deadline | Grace period |
+|---|---:|---:|---:|---:|---:|
+| Test | — | 0 | 0 | 1 | 0 |
+| Ring1 — Pilot | Size-dependent | 0 | 1 | 1 | 1 |
+| Ring2 — Early adopters | Size-dependent | 1 | 1 | 1 | 1 |
+| Ring3 — Production | Remainder | 2 | 2 | 1 | 2 |
+| Last | — | 10 | 10 | 5 | 2 |
 
-The percentages are target shares of dynamically distributed devices. The built-in Test and Last rings remain present; leaving them empty is an explicit validation item. Pilot membership must be representative, including at least two devices per tenant and everyday workstations used by workplace administrators where available.
+All timing values are in days. All rings use **Automatically install and restart**, **Not applicable** for install and restart option, and **Default notifications**.
+
+Three active rings are standard; their percentages are not. Determine the number of eligible devices, select representative pilot and wider-validation populations, then translate the intended counts into dynamic distribution percentages totaling 100%. The pilot operational minimum is two representative devices, including a daily-use workstation and workplace administrators' managed devices where available. See [ring sizing](docs/01-architecture.md#size-dependent-ring-distribution).
+
+The captured example shows 5/15/80 with no assigned groups and zero approximate devices in each ring. This is an example, not a mandatory split. Test and Last remain unused.
+
+Three separate Windows quality update policies are assigned, one named for each active ring, with Hotpatch enabled. Approval modes, cloud deferrals and exact group assignments await detailed evidence. The client ring deferrals above are not confirmed cloud quality deferrals.
 
 ## Architecture
 
 ```mermaid
 flowchart TD
   A[Entra ID device groups] --> B[Windows Autopatch group]
-  B --> C1[Ring 1: 5%]
-  B --> C2[Ring 2: 15%]
-  B --> C3[Ring 3: 80%]
+  B --> C1[Ring1: Pilot]
+  B --> C2[Ring2: Early adopters]
+  B --> C3[Ring3: Production]
   C1 --> D[Autopatch-managed update ring policies]
   C2 --> D
   C3 --> D
@@ -46,13 +54,14 @@ Cloud quality update policies govern release approvals and availability. Update 
 | [Implementation](docs/06-implementation.md) | Configuration and assignment checklist |
 | [Operations](docs/07-operations.md) | Monitoring, pause, recovery and exceptions |
 | [Validation](docs/08-validation.md) | Lab tests and publication gates |
+| [Other update workloads](docs/09-other-update-workloads.md) | Driver, feature, Microsoft 365 Apps and Edge configuration |
 | [Microsoft references](docs/sources.md) | Official documentation |
 
 The [machine-readable baseline](baseline/windows-quality-updates.json) is a reference manifest, **not an importable Intune or Graph payload**. Run `python tests/validate_baseline.py` to check internal consistency.
 
 ## Scope
 
-Standard managed Windows 11 information-worker devices: monthly quality updates, supported .NET Framework updates, out-of-band releases, Hotpatch and Quick machine recovery approvals. Feature update targets, driver and firmware management, applications, Windows Server, Windows 10 ESU and special-purpose devices require separate designs.
+Standard managed Windows 11 information-worker devices: monthly quality updates, supported .NET Framework updates, out-of-band releases, Hotpatch and Quick machine recovery approvals. The group also enables feature, driver, Microsoft 365 Apps and Edge updates. Their observed settings are recorded separately from the primary quality-update design. The current feature target (25H2) is version-dependent. Windows Server, Windows 10 ESU and special-purpose devices require separate designs.
 
 ## Contributing
 

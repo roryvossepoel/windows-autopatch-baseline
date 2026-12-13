@@ -15,6 +15,10 @@ flowchart TD
  F --> C
 ```
 
+## Observed configuration
+
+All rings use **Automatically install and restart**, **Not applicable** for install and restart option, and **Default notifications**. Detailed notification and early-restart/active-hours settings remain pending. The experiences below describe documented Windows behavior subject to the effective client policy, not validated observations.
+
 ## What employees experience
 
 | Phase | Expected behavior | User action |
@@ -39,7 +43,7 @@ Windows Update > Advanced options > **Notify me when a restart is required to fi
 
 Short deadline/grace settings may leave little room for reminders. For the one-day deadline in this baseline, the final warning can be the main noticeable event with notifications off. Do not promise that every user sees every notification or that everyone always has a full working day before restart. Windows version, policy, sign-in state, device availability and notification preference matter.
 
-A signed-in user can receive a 15-minute warning before a scheduled restart. Active hours constrain ordinary automatic restarts but do not prevent enforcement after the effective deadline. Grace is not a guaranteed restart-free window when early reboot is enabled.
+A signed-in user can receive a 15-minute warning before a scheduled restart. Active hours constrain ordinary automatic restarts but do not prevent enforcement after the effective deadline. Grace is not a guaranteed restart-free window if early reboot is enabled (effective flag still to be verified).
 
 ## Example employee communication
 

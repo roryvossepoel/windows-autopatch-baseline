@@ -16,9 +16,9 @@
 flowchart TD
  A[Eligible Windows devices] --> B[Autopatch group]
  P[Assigned pilot devices] --> C
- B --> C[Ring 1 - 5 percent]
- B --> D[Ring 2 - 15 percent]
- B --> E[Ring 3 - 80 percent]
+ B --> C[Ring1 - Pilot]
+ B --> D[Ring2 - Wider validation]
+ B --> E[Ring3 - Production]
  C --> F[Generated device groups]
  D --> F
  E --> F
@@ -30,17 +30,44 @@ flowchart TD
 
 ## Group composition
 
-| Ring | Dynamic share | Assigned membership | Purpose |
-|---|---:|---|---|
-| Test | Not supported | Intended empty | Built-in ring |
-| Ring 1 | 5% | Representative pilot devices | Early validation |
-| Ring 2 | 15% | None planned | Wider validation |
-| Ring 3 | 80% | None planned | Broad deployment |
-| Last | Not supported | Intended empty | Built-in ring |
+**Autopatch group name:** `Windows Autopatch`
 
-Microsoft supports mixing dynamic and assigned distribution in custom rings. Keep the two built-in rings; they cannot be deleted or renamed. Confirm in a lab that the wizard accepts both without devices, or with dedicated empty assigned groups if required. Do not silently substitute a different deployment model.
+| Ring name suffix | Dynamic distribution | Assigned group | Purpose |
+|---|---|---|---|
+| Test | Not applicable | None | Built-in ring; unused |
+| Ring1 | Size-dependent | Optional, if needed | Pilot |
+| Ring2 | Size-dependent | Optional, if needed | Wider validation |
+| Ring3 | Remaining percentage | None by default | Broad deployment |
+| Last | Not applicable | None | Built-in ring; unused |
 
-The 5/15/80 split is the target of the dynamically distributed pool, not a guarantee of exact final counts. Explicitly assigned pilot devices can affect the final proportions. Example: a 1,000-device dynamic pool has nominal targets of 50, 150 and 800 devices before accounting for explicit assignments and service rounding. Measure actual membership after synchronization.
+The saved group captured on 2026-12-13 uses 5%, 15% and 80% with no assigned groups. All approximate device counts were zero at capture. This confirms the saved group design, not actual device distribution. The percentages are not a normative baseline. The source group is tenant-specific and is intentionally not named here.
+
+The five enabled update types are Quality updates, Feature updates, Driver updates, Microsoft 365 apps updates and Microsoft Edge updates. See [other update workloads](09-other-update-workloads.md).
+
+Keep the two built-in rings without assigned groups, as shown in the saved configuration.
+
+## Size-dependent ring distribution
+
+The number and diversity of managed devices determine the split. Choose the pilot and wider-validation populations first; the rest forms the production population. Three active rings and their timing settings remain consistent across environments.
+
+1. Count the eligible devices in the source group. Identify any devices that must be directly assigned to a ring.
+2. Select at least two representative pilot devices, and more where hardware, software or operational risk requires it. Select a wider validation population for Ring2.
+3. For the remaining dynamic pool, calculate each desired share as desired dynamic device count divided by total dynamic pool size, multiplied by 100. Round to accepted percentage values and allocate the remainder to Ring3.
+4. Verify that dynamic percentages total 100% and that all three active rings have sufficient membership. Review actual membership after registration and whenever fleet composition changes.
+
+### Illustrative sizing examples (not fixed thresholds)
+
+| Dynamic pool size | Ring1 | Ring2 | Ring3 |
+|---:|---:|---:|---:|
+| 20 | 10% (2) | 20% (4) | 70% (14) |
+| 100 | 5% (5) | 15% (15) | 80% (80) |
+| 1,000 | 2% (20) | 8% (80) | 90% (900) |
+
+The numbers in parentheses are nominal counts assuming no directly assigned devices. These examples are not policy thresholds or mandatory percentages. A formal sizing table has not been agreed yet.
+
+Microsoft notes that actual dynamic distribution may differ from the selected percentages for Autopatch groups with fewer than 100 devices. Devices directly assigned to a ring are excluded from the dynamic pool. Use an assigned device group if specific pilot devices or a minimum count must be assured, then size the remaining dynamic pool accordingly. If the fleet cannot support three meaningful populated rings, document an exception rather than inventing a workable percentage.
+
+Sources: [Register devices with Autopatch groups](https://learn.microsoft.com/windows/deployment/windows-autopatch/deploy/windows-autopatch-register-devices) and [Manage Autopatch groups](https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-manage-autopatch-groups).
 
 ## Pilot selection
 
@@ -50,6 +77,6 @@ Avoid overlapping source groups. Autopatch has conflict resolution rules, but th
 
 ## Scope and ownership
 
-Use one standard information-worker design per tenant or equivalent operational scope. Device-based groups only. Feature updates, driver and firmware deployments, application updates, kiosks, shared or reboot-sensitive devices require separate strategies.
+Use one standard information-worker design per tenant or equivalent operational scope. Device-based groups only. Observed feature, driver, Microsoft 365 Apps and Edge settings are documented separately. Kiosks, shared or reboot-sensitive devices require separate strategies.
 
 Sources: [Autopatch groups overview](https://learn.microsoft.com/windows/deployment/windows-autopatch/deploy/windows-autopatch-groups-overview) and [Manage Autopatch groups](https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-manage-autopatch-groups).

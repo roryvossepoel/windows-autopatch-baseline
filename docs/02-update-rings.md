@@ -2,21 +2,31 @@
 
 [Home](../README.md)
 
-## Configuration matrix
+## Confirmed release schedules
 
-| Setting | Ring 1 | Ring 2 | Ring 3 |
-|---|---|---|---|
-| Release schedule preset | Information worker | Information worker | Information worker |
-| Quality update deferral (days) | 0 | 1 | 2 |
-| Use deadline settings | Allow | Allow | Allow |
-| Deadline for quality updates (days) | 1 | 1 | 1 |
-| Grace period (days) | 1 | 1 | 2 |
-| Auto reboot before deadline | Yes | Yes | Yes |
-| Active hours | Dynamic (proposed) | Dynamic (proposed) | Dynamic (proposed) |
-| Update notifications | Windows default (proposed) | Windows default (proposed) | Windows default (proposed) |
-| Automatic update behavior | Verify effective preset | Verify effective preset | Verify effective preset |
+The values below are transcribed from the saved Autopatch group and generated policy overview captured on 2026-12-13. All timing values are in days.
 
-These are proposed baseline values. Capture the full generated Intune settings and compare them with this table before broad deployment. Feature update settings are outside this baseline.
+| Setting | Test | Ring1 | Ring2 | Ring3 | Last |
+|---|---:|---:|---:|---:|---:|
+| Client update deferrals | 0 | 0 | 1 | 2 | 10 |
+| Driver update deferrals | 0 | 1 | 1 | 2 | 10 |
+| Quality and driver deadline | 1 | 1 | 1 | 1 | 5 |
+| Quality and driver grace period | 0 | 1 | 1 | 2 | 2 |
+| Feature update deferrals | 0 | 0 | 0 | 0 | 0 |
+| Feature update deadline | 5 | 5 | 5 | 5 | 5 |
+| Feature update grace period | 0 | 1 | 1 | 2 | 2 |
+
+Quality and driver updates have separate availability deferrals but share the deadline and grace period. Feature updates have separate deadlines and grace periods. Test and Last retain their generated settings despite being unused.
+
+## Windows update installation, reboot, and notification behavior
+
+| Setting | All five rings |
+|---|---|
+| Automatic update behavior | Automatically install and restart |
+| Install and restart option | Not applicable |
+| Notification | Default notifications |
+
+The previous draft's assumed early-restart flag, active hours and release schedule preset are not verified in these screenshots. Capture the individual generated update ring properties and notification View detail dialog before finalizing these values. The client timing settings are independent of device distribution percentages.
 
 ## Meaning and behavior
 
@@ -26,7 +36,7 @@ These are proposed baseline values. Capture the full generated Intune settings a
 | Detection | A Windows Update scan discovers an applicable update. Being online does not guarantee immediate discovery. |
 | Deadline | Countdown starts at the initial scan discovery for modern Windows quality deadline policies. The update can install earlier. |
 | Grace period | Countdown begins at restart pending, after installation. Provides time for restart management, not a guaranteed restart-free interval. |
-| Auto reboot before deadline | Permits an earlier automatic restart outside active hours, subject to client settings and user scheduling. |
+| Auto reboot before deadline (if enabled) | Permits an earlier automatic restart outside active hours, subject to client settings and user scheduling. |
 | Active hours | Protect against ordinary automatic restarts during working hours, but not against an enforced restart after expiry. |
 
 For modern Windows 11 quality compliance deadline policies:

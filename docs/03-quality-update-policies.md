@@ -4,7 +4,13 @@
 
 Create a separate cloud quality update policy for each active ring. Assign it to the corresponding Autopatch-managed device group. These policies govern which supported releases are approved and when they become available. They do not replace the client-side deadline, grace or restart settings.
 
-## Approval matrix
+## Confirmed policy overview
+
+Three assigned Windows quality update policies are visible, named `Windows Autopatch Quality Update Policy - Windows Autopatch - Ring1`, `Ring2` and `Ring3` (same prefix). Hotpatch is enabled for all three. Exact assigned groups, approval modes and cloud deferral values are not visible in the overview.
+
+## Proposed approval matrix — pending detailed screenshots
+
+The following is retained from the initial draft for review; do not treat these values as confirmed settings.
 
 | Update category | Ring 1 | Ring 2 | Ring 3 |
 |---|---|---|---|

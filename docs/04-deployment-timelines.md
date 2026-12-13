@@ -2,23 +2,23 @@
 
 [Home](../README.md)
 
-Day 0 = update release. The following examples assume discovery on the eligibility day, installation at the one-day deadline, a required restart, and no earlier restart. These are illustrative elapsed days, not guaranteed calendar dates.
+Day 0 = update release. The following examples assume discovery on the eligibility day, installation at the one-day deadline, a required restart, and no earlier restart. These are illustrative elapsed days, not guaranteed calendar dates. Examples assume the cloud quality deferral matches the observed client deferral; cloud approval details are pending confirmation. Ring sizing does not change these timelines.
 
-## Ring 1 — 5%
+## Ring1 — Pilot
 
 ```mermaid
 flowchart LR
  A[Day 0: offer and detection] --> B[Day 1: install, restart pending] --> C[Day 2: restart enforcement threshold]
 ```
 
-## Ring 2 — 15%
+## Ring2 — Early adopters
 
 ```mermaid
 flowchart LR
  A[Day 0: release] --> B[Day 1: offer and detection] --> C[Day 2: install, restart pending] --> D[Day 3: restart enforcement threshold]
 ```
 
-## Ring 3 — 80%
+## Ring3 — Production
 
 ```mermaid
 flowchart LR
