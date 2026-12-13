@@ -1,0 +1,47 @@
+# 03 — Quality update policies
+
+[Home](../README.md)
+
+Create a separate cloud quality update policy for each active ring. Assign it to the corresponding Autopatch-managed device group. These policies govern which supported releases are approved and when they become available. They do not replace the client-side deadline, grace or restart settings.
+
+## Approval matrix
+
+| Update category | Ring 1 | Ring 2 | Ring 3 |
+|---|---|---|---|
+| Monthly security updates (B) | Automatic / 0 days | Automatic / 1 day | Automatic / 2 days |
+| Monthly non-security preview (D) | Manual | Manual | Manual |
+| Out-of-band security | Automatic / 0 days | Automatic / 1 day | Automatic / 2 days |
+| Out-of-band non-security | Manual | Manual | Manual |
+| Quick machine recovery | Automatic / 0 days | Automatic / 1 day | Automatic / 2 days |
+| Hotpatch | Allow | Allow | Allow |
+
+Non-security OOB approval is a draft decision: the same manual-review principle as other non-security releases is proposed. Review whether the operational requirement calls for automatic approval instead.
+
+## Update types
+
+| Type | Typical release cadence | Restart behavior |
+|---|---|---|
+| Monthly OS security (B) | Second Tuesday of each month | Standard cumulative releases generally require restart. |
+| Optional non-security preview (D) | Typically fourth week | May require restart. Not automatically approved. |
+| Security or non-security OOB | As required | Depends on the release. Review its KB. |
+| Supported .NET Framework | Monthly security/preview or OOB as applicable | Depends on the update and whether affected components are in use. |
+| Hotpatch | Monthly security updates on eligible devices, with quarterly baselines | Baseline months require a restart; intervening hotpatch months normally do not require a restart for the OS hotpatch itself. |
+| Quick machine recovery | As required to address boot-critical incidents | Recovery remediation is a different workflow, not an ordinary desktop restart schedule. |
+
+## .NET Framework
+
+On supported Windows 11 devices, cloud policy approval and deferral apply to both OS and supported .NET Framework updates in each release category. Individual .NET Framework releases can be reviewed and paused separately. .NET Framework 3.5 updates are outside cloud quality approval management and use client-side settings. Windows 10 ESU has different .NET behavior and is outside this baseline. Standalone modern .NET runtimes are not the same as Windows .NET Framework servicing.
+
+## Hotpatch
+
+The normal quarterly cadence is a baseline update followed by two hotpatch months. A baseline update includes the cumulative changes and requires a restart. The two intervening security hotpatch releases normally avoid an OS restart. Unplanned baseline releases, another pending update or unsupported device state can still require one. Check current eligibility (Windows edition, build, licensing and device prerequisites). Non-eligible devices receive applicable standard updates. A device with hotpatch enabled does not receive approved non-security updates through this workflow; disable hotpatch intentionally if such a release is required and assess the restart and return-to-hotpatch impact.
+
+## Quick machine recovery
+
+Cloud quality policy approves Microsoft recovery fixes; QMR device configuration and Windows RE readiness are separate considerations. A boot-critical incident may justify immediate approval rather than waiting for the staged schedule. Test recovery only in an isolated lab.
+
+## Conflicts and exceptions
+
+Cloud policy deferrals supersede legacy ring deferrals for managed releases; they are not added together. For overlapping cloud quality policies, Microsoft documents that the policy approving the newest release takes precedence. Avoid overlapping assignments. An automatically approved release can be approved early, or paused when necessary. Changing approval mode may require a new policy. Use a controlled change process.
+
+Sources: [Quality and .NET Framework updates](https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview), [Release cycle](https://learn.microsoft.com/windows/deployment/update/release-cycle), [Hotpatch](https://learn.microsoft.com/en-us/intune/device-updates/windows/configure-hotpatch), [QMR](https://learn.microsoft.com/windows/configuration/quick-machine-recovery), [Autopatch QMR approvals](https://learn.microsoft.com/windows/deployment/windows-autopatch/monitor/windows-autopatch-quick-machine-recovery-updates).
