@@ -30,6 +30,7 @@
 | U03 | User schedules restart | Warning and successful completion |
 | U04 | No user restart until enforcement | Approaching-deadline dialog, mandatory 15-minute warning and actual enforcement during active hours where applicable; record timestamps |
 | U05 | Early automatic restart | Observed behavior outside active hours |
+| U06 | Capture original Windows 11 25H2 screenshots for each restart stage | Sanitized local screenshots with build and timing metadata; see [capture checklist](assets/restart-notifications/README.md). External illustrations do not satisfy this test. |
 | O01 | Pause and early approval in lab | No new offerings after pause when applicable; audit evidence |
 
 ## Record template

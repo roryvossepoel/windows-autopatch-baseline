@@ -37,3 +37,10 @@ Reference review: 2026-12-13. Microsoft documentation evolves; verify current po
 - [Quality update policies at risk report](https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/monitor/quality-update-policies-at-risk-report)
 - [Policies for update compliance, activity and user experience](https://learn.microsoft.com/en-us/windows/deployment/update/update-policies)
 - [Autopatch Windows quality update end-user experience](https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-end-user-exp)
+
+## External Windows 11 screenshot references
+
+These are visual examples, not evidence of this baseline's policy behavior. Screenshots remain hosted by their respective sources; no redistribution rights are asserted.
+
+- [Cornell IT — Update or Patch Your Cornell-Managed Computer (Windows)](https://it.cornell.edu/endpoint-mgmt/update-cornell-managed-computer): actual managed Windows 11 tray icon, restart-pending page, toast and required-restart dialog.
+- [Windows Central — How to configure active hours on Windows 11](https://www.windowscentral.com/how-configure-active-hours-windows-11): general Windows 11 restart scheduling interface.
