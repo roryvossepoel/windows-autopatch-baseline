@@ -2,7 +2,7 @@
 
 [End-user experience](../../05-end-user-experience.md) · [Validation](../../08-validation.md)
 
-This directory is reserved for original, sanitized screenshots captured on a test device with the baseline applied. The external visual references in the user experience guide are not local test evidence. No original screenshots have been captured or committed yet.
+This directory is reserved for original, sanitized screenshots captured on a test device with the baseline applied. Only original captures will be used in the guide. No screenshots have been captured or committed yet.
 
 ## Required captures
 

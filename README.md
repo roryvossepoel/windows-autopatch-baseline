@@ -91,7 +91,7 @@ Cloud quality update policies govern release approvals and availability. Update 
 | [Update ring settings](docs/02-update-rings.md) | Settings, definitions and policy precedence |
 | [Quality update policies](docs/03-quality-update-policies.md) | Approvals, .NET Framework, Hotpatch, OOB and QMR |
 | [Deployment timelines](docs/04-deployment-timelines.md) | Per-ring examples and late-returning devices |
-| [End-user experience](docs/05-end-user-experience.md) | Real Windows 11 screen examples, notifications, active hours and forced restarts |
+| [End-user experience](docs/05-end-user-experience.md) | Notifications, active hours and forced restarts; original screenshots planned |
 | [Implementation](docs/06-implementation.md) | Configuration and assignment checklist |
 | [Operations](docs/07-operations.md) | Monitoring, pause, recovery and exceptions |
 | [Validation](docs/08-validation.md) | Lab tests and publication gates |

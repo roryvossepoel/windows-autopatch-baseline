@@ -63,61 +63,11 @@ Microsoft documents that centered restart dialogs remain visible until the user 
 
 See [Microsoft's restart notification documentation](https://learn.microsoft.com/en-us/windows/deployment/update/wufb-compliancedeadlines#user-experience-for-restart-notifications-with-compliance-deadlines) for the documented OS-specific experience.
 
-### Real Windows 11 screen examples
+### Screenshot gallery — pending original captures
 
-> [!NOTE]
-> The screenshots below are real, externally published Windows 11 examples. They illustrate the Windows interface, not the results of testing this baseline. The dates and organization-specific settings shown are not our configuration. One Settings example explicitly shows Windows 11 23H2; the exact builds of the other managed-device examples are not established. The scheduling example is from a general Windows 11 guide, not a managed-device compliance test. Images are referenced from their original hosts with source links, not copied into the repository. Their availability may depend on the source host.
+Original English-language Windows 11 screenshots will be added after testing the baseline. This guide deliberately does not embed third-party or synthetic screenshots.
 
-#### 1. Update indicator in the system tray
-
-![Windows Update taskbar icon with orange status indicator](https://it.cornell.edu/sites/default/files/itc-drupal10-images/windowsupdatesicon.png)
-
-*Source: [Cornell IT — Update or Patch Your Cornell-Managed Computer](https://it.cornell.edu/endpoint-mgmt/update-cornell-managed-computer) (February 2025 screenshot).*
-
-The update indicator gives users a way to open Windows Update. An icon is not the same as a modal restart warning and does not establish an exact restart deadline.
-
-#### 2. Windows Update — restart required
-
-![Windows 11 23H2 Windows Update page with a cumulative update pending restart and a Restart now button](https://it.cornell.edu/sites/default/files/styles/large/public/itc-drupal10-images/Update%20Selection%20R.png?itok=yTqCFzoC)
-
-*Source: [Cornell IT](https://it.cornell.edu/endpoint-mgmt/update-cornell-managed-computer) (December 2024; Windows 11 23H2 cumulative update).*
-
-The Settings page displays pending updates, the organization's restart requirement and the restart control. Users can inspect the status even if they missed a toast. The date shown is an example of a different organization's configuration.
-
-#### 3. Initial restart notification (toast)
-
-![Windows Update notification showing a restart deadline and Restart now, Pick a time and Restart tonight](https://it.cornell.edu/sites/default/files/styles/large/public/itc-drupal10-images/Windows%20Update%20Schedule.png?itok=0sLWH6zy)
-
-*Source: [Cornell IT](https://it.cornell.edu/endpoint-mgmt/update-cornell-managed-computer) (February 2025 screenshot; exact Windows build not identified).*
-
-This is a non-modal notification. Restart now completes the update immediately. Pick a time opens scheduling options. Restart tonight permits a later restart where offered. Which options appear depends on the time remaining, effective settings and device state. With the user restart-notification preference enabled, the initial toast is normally shown on entering restart pending; with it disabled, ordinary pending-restart notifications are delayed.
-
-#### 4. Schedule a restart
-
-![Windows 11 Schedule the restart dialog with day and time fields and Schedule restart and Cancel buttons](https://cdn.mos.cms.futurecdn.net/jv5VmR7Fw7rcBBLYXY7Mpc-970-80.jpg)
-
-*Source: [Windows Central — How to configure active hours on Windows 11](https://www.windowscentral.com/how-configure-active-hours-windows-11) (screen shows March 2024; general Windows 11 UI, exact build not established).*
-
-A user can select a day and time while the policy allows it. On a managed workstation the available choices are constrained by the effective restart deadline. The screenshot illustrates the control only; it does not demonstrate the allowed time range for this baseline.
-
-#### 5. Deadline reminder / required restart dialog
-
-![Managed Windows restart dialog with organization name, required restart time, Restart now and OK buttons](https://it.cornell.edu/sites/default/files/styles/large/public/itc-drupal10-images/Update%20Deadline%20Image%20lg.png?itok=tBTzZUbU)
-
-*Source: [Cornell IT](https://it.cornell.edu/endpoint-mgmt/update-cornell-managed-computer) (June 2024 screenshot; exact Windows build not identified).*
-
-This example shows a prominent organization-managed restart requirement with only Restart now and OK available. It illustrates how a late-stage warning differs from the initial toast. It does not establish whether the screenshot was taken before or after the client's effective deadline, or whether the countdown was exactly 15 minutes. Acknowledging a required restart warning does not cancel the required restart.
-
-#### 6. Scheduled restart warning, final enforcement and completion
-
-Microsoft documents the following distinct stages for Windows 11 23H2 and later:
-
-- A warning 15 minutes before a user-scheduled restart, if the user is signed in.
-- A centered warning 15 minutes before the effective deadline, with restart or rescheduling options where allowed.
-- If restart is still pending after the effective deadline, a mandatory notification with a 15-minute window before enforcement. The user can acknowledge or restart immediately, but cannot postpone beyond the deadline.
-- If mandatory restart fails and the device is connected to power, further attempts can occur every five minutes.
-
-See [Microsoft Learn — restart notifications for Windows 11 23H2 and later](https://learn.microsoft.com/en-us/windows/deployment/update/wufb-compliancedeadlines#user-experience-for-restart-notifications-with-compliance-deadlines) and [Microsoft Learn — user notification preference](https://learn.microsoft.com/en-us/windows/deployment/update/waas-wufb-csp-mdm#end-user-settings-for-notifications). The old blue dialog screenshots from earlier Windows versions are intentionally not presented as current Windows 11 examples. Exact screenshots of these separate warning stages, the notification preference toggle, and update completion on the target Windows 11 25H2 build remain pending. See [capture checklist](assets/restart-notifications/README.md).
+The following visual examples are planned: the taskbar update indicator, restart-pending page, initial restart toast, restart scheduling dialog, notification preference, scheduled restart warning, approaching-deadline warning, final mandatory restart notification and update completion. See the [capture checklist](assets/restart-notifications/README.md) for the conditions and metadata to record for each screenshot.
 
 ## 4. Notification preference: on versus off
 
@@ -198,7 +148,7 @@ See [Understanding update types](11-understanding-update-types.md) for detailed 
 
 ## 9. Screenshot evidence and validation
 
-The external screenshots above provide real visual references; they are not validation evidence for this baseline. Before marking the guide validated, capture sanitized original screenshots on the target Windows build of:
+Original screenshots have not yet been collected. Before marking the guide validated, capture sanitized original screenshots on the target Windows build of:
 
 - Windows Update restart-pending state and scheduling options.
 - Initial restart toast with the notification preference enabled.
