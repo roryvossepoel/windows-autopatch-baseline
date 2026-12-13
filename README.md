@@ -122,6 +122,10 @@ The [machine-readable baseline](baseline/windows-quality-updates.json) is a refe
 
 Standard managed Windows 11 information-worker devices: monthly quality updates, supported .NET Framework updates, out-of-band releases, Hotpatch and Quick machine recovery approvals. Feature, driver, Microsoft 365 Apps and Edge updates are also enabled as part of the recommended baseline. Their deployment settings are documented separately from the quality-update design. The current feature target (25H2) is version-dependent. Windows Server, Windows 10 ESU and special-purpose devices require separate designs.
 
+## Documentation website
+
+The initial Zensical website setup is available in this repository. See [website setup and preview](website/README.md) for local builds and the GitHub Pages publishing procedure. The website uses the canonical Markdown rather than a second configuration copy. Public deployment must be intentionally enabled.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Please include Windows version, policy evidence and observed behavior, together with a Microsoft reference. Do not include production tenant IDs, user names or device identifiers.

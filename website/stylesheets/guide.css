@@ -1,0 +1,56 @@
+/* A restrained documentation theme. No external fonts or trackers. */
+:root {
+  --md-primary-fg-color: #173c60;
+  --md-accent-fg-color: #087d79;
+}
+[data-md-color-scheme="slate"] {
+  --md-hue: 210;
+  --md-primary-fg-color: #8ab8e5;
+  --md-accent-fg-color: #59d3c5;
+}
+.md-typeset .guide-hero {
+  padding: clamp(1.1rem, 3vw, 2rem);
+  margin: 0.8rem 0 1.8rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-left: 4px solid var(--md-accent-fg-color);
+  border-radius: 0.7rem;
+  background: var(--md-code-bg-color);
+}
+.md-typeset .guide-kicker {
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset .guide-hero h2 {
+  margin: 0.65rem 0;
+  font-size: clamp(1.45rem, 3vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+.md-typeset .guide-hero .md-button {
+  margin: 0.2rem 0.4rem 0.2rem 0;
+}
+.md-typeset .guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.7rem;
+  margin: 1rem 0;
+}
+.md-typeset .guide-card {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.6rem;
+}
+.md-typeset .guide-card h3 {
+  margin-top: 0;
+  font-weight: 650;
+}
+.md-typeset .guide-card p:last-child { margin-bottom: 0; }
+.md-typeset .guide-rings { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+.md-typeset .ring-one { border-top: 3px solid #2872b7; }
+.md-typeset .ring-two { border-top: 3px solid #07877e; }
+.md-typeset .ring-three { border-top: 3px solid #708093; }
+.md-typeset table:not([class]) th { white-space: normal; }
+.md-typeset img { max-width: 100%; height: auto; }

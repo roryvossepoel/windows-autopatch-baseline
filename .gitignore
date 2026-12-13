@@ -1,0 +1,6 @@
+# Generated documentation site and local Python environment
+/_guide_src/
+/site/
+/.venv/
+__pycache__/
+*.pyc

@@ -1,6 +1,6 @@
 # GitHub Pages — documentation site concept
 
-Status: proposal only. No site, publication workflow, repository visibility change or deployment has been requested or enabled.
+Status: initial website source and build setup implemented. Repository visibility is unchanged; public deployment and browser validation remain pending. See [website setup](../website/README.md).
 
 ## Goal
 
@@ -26,13 +26,13 @@ Desktop: restrained top bar with project title, version, search, theme and repos
 
 Documentation pages: left navigation, central article, right table of contents when screen width permits. Use accessible contrast, clear typography, keyboard navigation, relative links, light/dark mode, source references and consistent callouts for requirements, recommendations and unvalidated scenarios. Keep screenshots native, with alt text, build and test metadata.
 
-## Technical recommendation
+## Technical implementation
 
-Evaluate MkDocs with Material as the initial site generator because the repository already contains Markdown and Mermaid diagrams. Its navigation, static search and theming suit technical documentation. Keep the framework decision revisitable; evaluate versioning and content-translation support explicitly before implementation. A custom build workflow can stage the root README and required assets into the documentation source without maintaining duplicate text. Validate internal links and diagram rendering. Build site previews on pull requests, then publish only approved content with a separate release workflow. Do not enable deployment yet.
+The initial website uses [Zensical](https://zensical.org/docs/), the successor to Material for MkDocs. Zensical provides responsive documentation navigation, search and native Mermaid support. The exact version is pinned in the website requirements. The project is still evolving; review the framework and multilingual support before a stable public release.
 
-If native versioned documentation and localized content become dominant requirements, compare Docusaurus before committing to a translation architecture. English is authoritative initially. Translate explanatory text and local communication templates while preserving exact English Intune setting names, CSP identifiers, numeric values and source links.
+The build stages an explicit allowlist of public-facing files from the repository. Canonical Markdown remains the only source for baseline configuration and explanation. The staging script adjusts relative links and GitHub alert syntax; it does not modify the source documents. The home page provides navigation and reads the baseline version from the reference manifest.
 
-GitHub Pages may be publicly accessible even when the source repository is private; plan and organization permissions also matter. Obtain explicit publication approval, review all included files for sensitive information, and select a license before enabling Pages. A preview must not accidentally expose private content.
+The publication workflow should build a private preview artifact on changes, with public deployment as an explicit action on main. GitHub Pages can expose site content even when the source repository is private; review licensing and the staged content before enabling it. For build instructions and publication prerequisites see [website setup](../website/README.md).
 
 ## Future interactive tools
 
@@ -42,4 +42,4 @@ GitHub Pages may be publicly accessible even when the source repository is priva
 
 Keep calculators client-side, with no tenant data collection. Version the calculations and test edge cases. Initial publication can be entirely static.
 
-References: [GitHub Pages creation and visibility](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site), [Material for MkDocs setup](https://squidfunk.github.io/mkdocs-material/tutorials/), [site search](https://squidfunk.github.io/mkdocs-material/setup/setting-up-site-search/).
+References: [GitHub Pages creation and visibility](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site), [Zensical publishing](https://zensical.org/docs/publish-your-site/).
