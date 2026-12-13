@@ -8,12 +8,16 @@
 |---|---|
 | Before release | Check membership, readiness, policy conflicts and known issues. |
 | Release day | Identify applicable OS/.NET releases, assess risk, confirm approvals. |
-| Ring 1 | Verify installation, restart, sign-in and critical workload health on representative devices. |
-| Ring 2 | Review wider device population and failures. |
+| Ring 1 | Verify installation, restart, sign-in and workplace health; actively review reports from participating IT staff. |
+| Ring 2 | Review wider device population and failures; actively review reports from application administrators, functional administrators and key users about business applications and processes. |
 | Ring 3 | Track production compliance, restart-pending state and stale devices. |
 | After rollout | Document exceptions, failed installations, remediation and lessons learned. |
 
 Automatic time-based promotion is not a health-based approval gate. If pilot validation fails, operators must act before the next ring becomes eligible. The one-day separation requires adequate monitoring and a clear escalation owner.
+
+## Participant feedback
+
+Invited Ring1 and Ring2 participants are expected to use their devices and normal applications after installation and any required restart, and report suspected regressions immediately via the agreed incident route. The update owner must actively monitor those reports and assess whether further rollout should be paused or otherwise mitigated. No report is not proof of successful validation. Track update installation and restart status as well as participant feedback. See [participation and communication](10-participation.md) for expectations and reusable invitations.
 
 ## Reporting
 

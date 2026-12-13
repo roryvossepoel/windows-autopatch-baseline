@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "baselineVersion": "0.3.0-draft",
+  "baselineVersion": "0.4.0-draft",
   "status": "draft-configuration-partially-confirmed",
   "referenceOnly": true,
   "scope": "Managed Windows 11 information-worker devices",
@@ -93,7 +93,7 @@
       "edgeChannel": "Stable",
       "role": "Early adopters",
       "targetPercent": null,
-      "distribution": "dynamic",
+      "distribution": "dynamic-and-assigned",
       "qualityPolicy": {
         "name": "Windows Autopatch Quality Update Policy - Windows Autopatch - Ring2",
         "assigned": true,
@@ -120,7 +120,7 @@
           }
         }
       },
-      "assignedGroupRecommendation": "None by default; optional targeted business validation"
+      "assignedGroupRecommendation": "Selected business workstations of application administrators, functional administrators and key users in addition to dynamic distribution"
     },
     {
       "name": "Ring3",
@@ -244,24 +244,24 @@
       "totalUniqueEligibleDevices": 1000,
       "assignedCounts": [
         20,
-        0,
+        20,
         0
       ],
-      "dynamicPoolSize": 980,
+      "dynamicPoolSize": 960,
       "percentages": [
         5,
         15,
         80
       ],
       "nominalDynamicCounts": [
-        49,
-        147,
-        784
+        48,
+        144,
+        768
       ],
       "totalRingCounts": [
-        69,
-        147,
-        784
+        68,
+        164,
+        768
       ],
       "normative": false
     }
@@ -295,5 +295,36 @@
       "targetPercent": null,
       "qualityPolicy": null
     }
-  ]
+  ],
+  "businessValidation": {
+    "assignedBusinessGroup": {
+      "recommended": true,
+      "deviceBased": true,
+      "selection": "Selected daily-use workstations of application administrators, functional administrators, key users and business representatives",
+      "addedVia": "Autopatch group > Deployment rings and distribution > Assigned group > Add group to ring",
+      "exampleName": "AP-Windows-Ring2-Business",
+      "supplementsDynamicSelection": true,
+      "excludedFromDynamicPool": true
+    },
+    "status": "Recommended design; actual membership validation pending"
+  },
+  "participation": {
+    "appliesTo": [
+      "Ring1",
+      "Ring2"
+    ],
+    "audiences": {
+      "Ring1": "Selected IT participants",
+      "Ring2": "Selected business participants"
+    },
+    "expectedBehavior": [
+      "Regular daily use of the workstation and relevant applications",
+      "Complete required restarts promptly",
+      "Report suspected regressions immediately via the agreed incident route"
+    ],
+    "formalMonthlyTestCampaignRequired": false,
+    "reportingRoute": "Organization-specific",
+    "automaticHealthGate": false,
+    "templates": "docs/10-participation.md"
+  }
 }

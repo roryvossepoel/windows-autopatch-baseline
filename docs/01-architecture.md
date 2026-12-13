@@ -18,6 +18,7 @@ flowchart TD
  P[Assigned group: selected IT workstations] --> C
  B --> C[Ring1 - Pilot]
  B --> D[Ring2 - Wider validation]
+ Q[Assigned group: selected business workstations] --> D
  B --> E[Ring3 - Production]
  C --> F[Generated device groups]
  D --> F
@@ -36,7 +37,7 @@ flowchart TD
 |---|---|---|---|
 | Test | Not applicable | None | Built-in ring; unused |
 | Ring1 | Size-dependent | Selected IT workstations — recommended addition | Pilot |
-| Ring2 | Size-dependent | None by default; targeted business validation if justified | Wider validation |
+| Ring2 | Size-dependent | Selected business workstations — recommended addition | Wider validation |
 | Ring3 | Remaining percentage | None by default | Broad deployment |
 | Last | Not applicable | None | Built-in ring; unused |
 
@@ -52,9 +53,9 @@ This baseline uses exactly three active deployment rings: Ring1, Ring2 and Ring3
 
 The number and diversity of managed devices determine the split. Choose the pilot and wider-validation populations first; the rest forms the production population. Three active rings and their timing settings remain consistent across environments.
 
-1. Count the unique eligible devices across the source and assigned groups. Identify the selected IT devices to assign explicitly to Ring1.
+1. Count the unique eligible devices across the source and assigned groups. Identify the selected IT devices to assign explicitly to Ring1 and business devices to assign explicitly to Ring2.
 2. Subtract directly assigned devices from the dynamic pool if they are also present in the dynamic source. Determine the desired automatically selected pilot and wider-validation populations; keep a meaningful regular-device sample in Ring1 in addition to the IT devices. Maintain at least two representative pilot devices overall.
-3. For the remaining dynamic pool, calculate each desired share as desired dynamic device count divided by total dynamic pool size, multiplied by 100. Round to accepted percentage values and allocate the remainder to Ring3. The IT addition does not consume any of Ring1's dynamic percentage.
+3. For the remaining dynamic pool, calculate each desired share as desired dynamic device count divided by total dynamic pool size, multiplied by 100. Round to accepted percentage values and allocate the remainder to Ring3. Neither the IT addition nor the business addition consumes its ring's dynamic percentage.
 4. Verify that dynamic percentages total 100% and that all three active rings have sufficient membership. Review actual membership after registration and whenever fleet composition changes.
 
 ### Illustrative sizing examples (not fixed thresholds)
@@ -67,7 +68,7 @@ The number and diversity of managed devices determine the split. Choose the pilo
 
 The numbers in parentheses are nominal counts assuming no directly assigned devices. These examples are not policy thresholds or mandatory percentages. A formal sizing table has not been agreed yet.
 
-Microsoft notes that actual dynamic distribution may differ from the selected percentages for Autopatch groups with fewer than 100 devices. Devices directly assigned to a ring are excluded from the dynamic pool. Use the recommended Ring1 assigned IT device group in addition to dynamic selection, and size the remaining dynamic pool accordingly. If the fleet cannot support three meaningful populated rings, document an exception rather than inventing a workable percentage.
+Microsoft notes that actual dynamic distribution may differ from the selected percentages for Autopatch groups with fewer than 100 devices. Devices directly assigned to a ring are excluded from the dynamic pool. Use the recommended Ring1 assigned IT device group and Ring2 assigned business device group in addition to dynamic selection, and size the remaining dynamic pool accordingly. If the fleet cannot support three meaningful populated rings, document an exception rather than inventing a workable percentage.
 
 Sources: [Register devices with Autopatch groups](https://learn.microsoft.com/windows/deployment/windows-autopatch/deploy/windows-autopatch-register-devices) and [Manage Autopatch groups](https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-manage-autopatch-groups).
 
@@ -76,7 +77,7 @@ Sources: [Register devices with Autopatch groups](https://learn.microsoft.com/wi
 | Ring | Recommended additional membership | Rationale |
 |---|---|---|
 | Ring1 | A representative subset of IT workstations through Assigned group, in addition to dynamic distribution | IT experiences the same updates as regular pilot users and can identify and investigate issues early. |
-| Ring2 | No additional assigned group by default. Consider specific business or application-validation devices if a clear need exists. | Broaden validation without relying exclusively on IT. |
+| Ring2 | Workstations of selected application administrators, functional administrators, key users and business representatives through Assigned group, in addition to dynamic distribution | Validate important business applications and processes in daily use. Participants actively report suspected problems immediately. |
 | Ring3 | No additional assigned group by default. | Keep broad production distribution simple. |
 | Test / Last | None | Remain unused in this design. |
 
@@ -88,18 +89,22 @@ Use managed workstations that are actually used during the working day. Include 
 
 Autopatch removes directly assigned devices from the dynamic distribution pool before calculating the percentages. It then adds the explicitly assigned IT devices to Ring1 alongside the automatic allocation. These are additional devices in the ring, not an additional percentage or duplicated membership. If a selected IT device is also in the dynamic source group, the assignment takes precedence within this design. Avoid conflicting direct assignments to multiple rings or Autopatch groups.
 
+### Ring2 — combine dynamic and assigned business validation
+
+Keep Ring2 dynamic distribution enabled. Create a separate device-based Entra group, for example `AP-Windows-Ring2-Business`, containing the daily-use workstations of selected application administrators, functional administrators, key users and business representatives. Add it using **Assigned group > Add group to ring** in the Autopatch group. Select participants to cover important business applications and processes across departments, rather than only IT. Agree on participation and the incident reporting route in advance. Participants should use their normal applications after updating and immediately report any suspected regressions. Assigned business devices are excluded from the dynamic pool and supplement the dynamically selected Ring2 population, just like assigned IT workstations in Ring1. See [participation and communication](10-participation.md).
+
 ### Worked example — 1,000 unique eligible devices
 
-Assume 20 IT devices are directly assigned to Ring1 and also belong to the source group. The dynamic pool is therefore 980 devices. For illustration only, use a 5/15/80 dynamic split.
+Assume 20 IT devices are directly assigned to Ring1 and 20 business devices to Ring2, all already in the source group and without overlap between the assigned groups. The dynamic pool is therefore 960 devices. For illustration only, use a 5/15/80 dynamic split.
 
 | Ring | Dynamic share | Nominal dynamic count | Directly assigned | Total |
 |---|---:|---:|---:|---:|
-| Ring1 | 5% | 49 | 20 | 69 |
-| Ring2 | 15% | 147 | 0 | 147 |
-| Ring3 | 80% | 784 | 0 | 784 |
-| **Total** | **100%** | **980** | **20** | **1,000** |
+| Ring1 | 5% | 48 | 20 | 68 |
+| Ring2 | 15% | 144 | 20 | 164 |
+| Ring3 | 80% | 768 | 0 | 768 |
+| **Total** | **100%** | **960** | **40** | **1,000** |
 
-Ring1 contains 69 devices, or 6.9% of the entire fleet. The configured dynamic share remains 5% of the 980-device pool. Real allocations can differ due to service rounding and registration readiness. The percentages and number of assigned devices are illustrative, not baseline requirements.
+Ring1 contains 68 devices (6.8% of the fleet) and Ring2 contains 164 (16.4%). Their configured dynamic shares remain 5% and 15% of the 960-device pool. Real allocations can differ due to service rounding and registration readiness. The percentages and numbers of assigned devices are illustrative, not baseline requirements.
 
 Sources: [Register devices with Windows Autopatch groups — calculate dynamic distribution and assign devices](https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/deploy/windows-autopatch-register-devices) and [Manage Windows Autopatch groups — deployment ring composition and conflict resolution](https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/manage/windows-autopatch-manage-autopatch-groups).
 

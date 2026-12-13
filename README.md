@@ -2,12 +2,12 @@
 
 A practical reference configuration for Windows 11 quality updates with Microsoft Intune and Windows Autopatch. Designed for a fast, predictable rollout and a transparent end-user restart experience.
 
-> **Status: v0.3.0 draft — group and release schedule configuration observed in Intune; quality approval details and client behavior pending.** An independent community baseline, not an official Microsoft standard. Review the [validation plan](docs/08-validation.md) before deploying.
+> **Status: v0.4.0 draft — group and release schedule configuration observed in Intune; quality approval details and client behavior pending.** An independent community baseline, not an official Microsoft standard. Review the [validation plan](docs/08-validation.md) before deploying.
 
 ## At a glance
 
 > [!IMPORTANT]
-> **Only Ring1, Ring2 and Ring3 are used.** Test and Last are retained as built-in Autopatch rings but deliberately remain empty. Do not assign device groups to them. All dynamic distribution is allocated to the three active rings, and selected IT workstations are assigned to Ring1 in addition.
+> **Only Ring1, Ring2 and Ring3 are used.** Test and Last are retained as built-in Autopatch rings but deliberately remain empty. Do not assign device groups to them. All dynamic distribution is allocated to the three active rings, with selected IT workstations additionally assigned to Ring1 and selected business workstations to Ring2.
 
 | Ring | Dynamic share | Client quality deferral | Driver deferral | Quality/driver deadline | Grace period |
 |---|---:|---:|---:|---:|---:|
@@ -19,7 +19,7 @@ A practical reference configuration for Windows 11 quality updates with Microsof
 
 All timing values are in days. All rings use **Automatically install and restart**, **Not applicable** for install and restart option, and **Default notifications**.
 
-Three active rings are standard; their percentages are not. Let Autopatch distribute eligible devices across all three active rings using percentages suited to the dynamic pool size. In addition, explicitly assign a representative subset of IT workstations to Ring1 using **Assigned group** in the Autopatch group. These devices are additional to the dynamically selected Ring1 devices, not part of the percentage calculation. Maintain at least two representative pilot devices per tenant, including a daily-use workstation. See [ring sizing](docs/01-architecture.md#size-dependent-ring-distribution) and [recommended ring additions](docs/01-architecture.md#recommended-ring-additions).
+Three active rings are standard; their percentages are not. Let Autopatch distribute eligible devices across all three active rings using percentages suited to the dynamic pool size. In addition, assign a representative subset of IT workstations to Ring1 and selected application administrators, functional administrators and key users' workstations to Ring2 using **Assigned group** in the Autopatch group. These devices supplement the dynamic allocation and are excluded from the dynamic pool before percentages are calculated. Invited participants in both rings are expected to use their workstations normally and report suspected update-related issues immediately. See [participation and email templates](docs/10-participation.md). Maintain at least two representative pilot devices per tenant, including a daily-use workstation. See [ring sizing](docs/01-architecture.md#size-dependent-ring-distribution) and [recommended ring additions](docs/01-architecture.md#recommended-ring-additions).
 
 The captured example shows 5/15/80 with no assigned groups and zero approximate devices in each ring. This is an example, not a mandatory split. Test and Last remain unused.
 
@@ -33,6 +33,7 @@ flowchart TD
   B --> C1[Ring1: Pilot]
   P[Assigned group: IT workstations] --> C1
   B --> C2[Ring2: Early adopters]
+  Q[Assigned group: business workstations] --> C2
   B --> C3[Ring3: Production]
   C1 --> D[Autopatch-managed update ring policies]
   C2 --> D
@@ -59,6 +60,7 @@ Cloud quality update policies govern release approvals and availability. Update 
 | [Operations](docs/07-operations.md) | Monitoring, pause, recovery and exceptions |
 | [Validation](docs/08-validation.md) | Lab tests and publication gates |
 | [Other update workloads](docs/09-other-update-workloads.md) | Driver, feature, Microsoft 365 Apps and Edge configuration |
+| [Participation and communication](docs/10-participation.md) | IT and business participant responsibilities and invitation emails |
 | [Microsoft references](docs/sources.md) | Official documentation |
 
 The [machine-readable baseline](baseline/windows-quality-updates.json) is a reference manifest, **not an importable Intune or Graph payload**. Run `python tests/validate_baseline.py` to check internal consistency.

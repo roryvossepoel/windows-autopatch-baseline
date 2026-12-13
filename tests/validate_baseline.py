@@ -12,7 +12,11 @@ assert strategy["fixedPercentages"] is False
 assert strategy["minimumPilotDevices"] == 2
 assert all(r["targetPercent"] is None for r in rings)
 assert strategy["examplesAreNormative"] is False
-assert rings[0]["distribution"] == "dynamic-and-assigned"
+assert all(r["distribution"] == "dynamic-and-assigned" for r in rings[:2])
+assert baseline["businessValidation"]["assignedBusinessGroup"]["supplementsDynamicSelection"] is True
+assert baseline["businessValidation"]["assignedBusinessGroup"]["excludedFromDynamicPool"] is True
+assert baseline["participation"]["appliesTo"] == ["Ring1", "Ring2"]
+assert baseline["participation"]["automaticHealthGate"] is False
 assert baseline["pilot"]["assignedITGroup"]["supplementsDynamicSelection"] is True
 assert baseline["pilot"]["assignedITGroup"]["excludedFromDynamicPool"] is True
 combined = strategy["combinedDistributionExample"]
@@ -43,6 +47,6 @@ assert [r["qualityGraceDays"] for r in baseline["systemRingSettings"]] == [0, 2]
 assert [r["qualityDeferralDays"] + r["qualityDeadlineDays"] + r["qualityGraceDays"] for r in rings] == [2, 3, 5]
 assert max(2 + 1, 2 + 2) == 4
 assert max(6 + 1, 6 + 2) == 8
-for path in ("README.md", "CHANGELOG.md", "CONTRIBUTING.md", "docs/sources.md", "docs/09-other-update-workloads.md"):
+for path in ("README.md", "CHANGELOG.md", "CONTRIBUTING.md", "docs/sources.md", "docs/09-other-update-workloads.md", "docs/10-participation.md"):
     assert (ROOT / path).is_file()
 print("Baseline consistency checks passed; detailed policy and tenant validation still required.")

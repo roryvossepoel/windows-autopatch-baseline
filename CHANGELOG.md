@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0-draft — 2026-12-13
+
+Recommended assigned business workstations for Ring2, in addition to dynamic distribution. Documented active participation and immediate issue reporting for both early rings. Added reusable English invitation emails and updated the combined distribution example, implementation and validation guidance. No update timing settings changed.
+
 ## 0.3.0-draft — 2026-12-13
 
 Documented the recommended combination of dynamic distribution and explicitly assigned IT workstations in Ring1, including the exclusion of assigned devices from the dynamic pool, a worked example, per-ring membership recommendations and an implementation and validation checklist. Explicitly highlighted that Test and Last remain unused and must have no assigned device groups. No release schedule or quality approval settings changed.
