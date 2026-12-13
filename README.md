@@ -60,6 +60,10 @@ Monthly Windows security updates normally arrive on the second Tuesday at 10:00 
 
 Read [Deployment timelines](docs/04-deployment-timelines.md) for time-zone conversions, the three active rings, overlapping timers and offline-device scenarios. Read [End-user experience](docs/05-end-user-experience.md) for restart options, notifications and enforcement. 
 
+## Additional Windows Update settings
+
+The baseline disables user-initiated update pauses. Manual checking for eligible updates is recommended to remain available, subject to confirmation of the desired configuration. Both settings are independent of cloud release approvals. See [Microsoft guidance and additional Windows Update settings](docs/12-additional-windows-update-settings.md).
+
 ## Architecture
 
 ```mermaid
@@ -97,6 +101,7 @@ Cloud quality update policies govern release approvals and availability. Update 
 | [Validation](docs/08-validation.md) | Lab tests and publication gates |
 | [Other update workloads](docs/09-other-update-workloads.md) | Driver, feature, Microsoft 365 Apps and Edge configuration |
 | [Participation and communication](docs/10-participation.md) | IT and business participant responsibilities and invitation emails |
+| [Microsoft guidance and additional settings](docs/12-additional-windows-update-settings.md) | Microsoft recommendations, user pause restrictions and manual update access |
 | [Microsoft references](docs/sources.md) | Official documentation |
 
 The [machine-readable baseline](baseline/windows-quality-updates.json) is a reference manifest, **not an importable Intune or Graph payload**. Run `python tests/validate_baseline.py` to check internal consistency.

@@ -32,6 +32,8 @@
 | U05 | Early automatic restart | Observed behavior outside active hours |
 | U06 | Capture original Windows 11 25H2 screenshots for each restart stage | Sanitized local screenshots with build and timing metadata; see [capture checklist](assets/restart-notifications/README.md). Original screenshots are pending. |
 | O01 | Pause and early approval in lab | No new offerings after pause when applicable; audit evidence |
+| O02 | Verify additional Windows Update settings | User pause access removed; effective CSP and assignments verified; no conflicting policies |
+| U07 | Test manual update scan if allowed | Eligible approved update is offered; future/deferred and unapproved cloud-managed releases remain unavailable; record actual behavior |
 
 ## Record template
 

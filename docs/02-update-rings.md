@@ -61,6 +61,10 @@ This is the enforcement threshold, not an exact restart appointment. The deadlin
 
 Inspect the effective policy rather than applying a second configuration profile that conflicts with the generated update ring. The inverse name of the no-auto-reboot CSP is intentional.
 
+## Additional Windows Update settings
+
+See [additional settings](12-additional-windows-update-settings.md) for user pause restrictions and the proposed manual scan setting. Verify generated Autopatch policy values before adding a Settings Catalog profile.
+
 ## Policy precedence
 
 Cloud quality deferrals override client-side deferrals for supported releases. Other ring settings, including deadlines and grace periods, remain effective. Assign one quality policy per device. Overlapping quality policies are not a way to combine schedules.

@@ -37,3 +37,12 @@ Reference review: 2026-12-13. Microsoft documentation evolves; verify current po
 - [Quality update policies at risk report](https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/monitor/quality-update-policies-at-risk-report)
 - [Policies for update compliance, activity and user experience](https://learn.microsoft.com/en-us/windows/deployment/update/update-policies)
 - [Autopatch Windows quality update end-user experience](https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-end-user-exp)
+
+## Additional Windows Update policy guidance
+
+- [Policies for update compliance, activity, and user experience](https://learn.microsoft.com/en-us/windows/deployment/update/update-policies)
+- [Autopatch group policies](https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/manage/windows-autopatch-groups-policies)
+- [Windows Update settings by device type](https://learn.microsoft.com/en-us/windows/deployment/update/configure-policies-different-device-types)
+- [Update CSP — SetDisablePauseUXAccess](https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-update#setdisablepauseuxaccess)
+- [Update CSP — SetDisableUXWUAccess](https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-update#setdisableuxwuaccess)
+- [Legacy Update Baseline](https://learn.microsoft.com/en-us/windows/deployment/update/update-baseline) — Windows 10 reference, not a Windows 11 deployment baseline.

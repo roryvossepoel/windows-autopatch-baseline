@@ -362,5 +362,34 @@
     "reportingRoute": "Organization-specific",
     "automaticHealthGate": false,
     "templates": "docs/10-participation.md"
+  },
+  "additionalWindowsUpdateSettings": {
+    "userPauseAccess": {
+      "csp": "Update/SetDisablePauseUXAccess",
+      "value": 1,
+      "status": "Confirmed baseline requirement; verify effective applied policy"
+    },
+    "manualScanAccess": {
+      "csp": "Update/SetDisableUXWUAccess",
+      "value": null,
+      "recommendedValue": 0,
+      "status": "Proposed; awaiting confirmation"
+    },
+    "optionalContent": {
+      "csp": "Update/AllowOptionalContent",
+      "value": null,
+      "status": "Separate policy; not confirmed"
+    },
+    "policyOwnership": "Configure only when not already enforced by the generated policy; avoid conflicts",
+    "reference": "docs/12-additional-windows-update-settings.md"
+  },
+  "microsoftGuidance": {
+    "reviewedOn": "2026-12-13",
+    "sources": [
+      "https://learn.microsoft.com/en-us/windows/deployment/update/update-policies",
+      "https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/manage/windows-autopatch-groups-policies"
+    ],
+    "legacyWindows10UpdateBaselineDeploy": false,
+    "comparisonDocument": "docs/12-additional-windows-update-settings.md"
   }
 }

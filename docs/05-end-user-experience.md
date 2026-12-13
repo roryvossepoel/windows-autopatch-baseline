@@ -89,6 +89,10 @@ The 24-hour notification preference is not an additional grace timer and must no
 
 Encourage employees who prefer more advance notice to enable this preference. Do not represent it as a centrally applied baseline value or a guarantee of additional time beyond the effective deadline.
 
+### User controls in Windows Update
+
+The baseline requires that users cannot pause Windows updates themselves. This avoids discretionary interruptions to the servicing schedule. The recommended, not yet confirmed, complementary choice is to keep **Check for updates** available, so employees can initiate servicing for updates that are already eligible. Neither user action constitutes administrative approval of a cloud-managed release. Restart scheduling within the allowed time is a separate control. See [additional settings](12-additional-windows-update-settings.md).
+
 ## 5. When does a restart become mandatory?
 
 The installation deadline starts with the device's first discovery of the update, not when Microsoft releases it. The grace timer starts only after the update is installed and a restart is pending.

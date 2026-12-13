@@ -29,6 +29,10 @@ Perform the first deployment in a lab or limited pilot. The baseline is document
 
 Example naming: AP-Windows11-InformationWorker (Autopatch group), QUP-Windows11-Ring1-Pilot, QUP-Windows11-Ring2-EarlyAdopters, QUP-Windows11-Ring3-Production. Actual generated names vary; use group IDs when verifying assignments.
 
+## Additional Windows Update settings
+
+Verify the generated Autopatch policies and existing Settings Catalog/GPO profiles. Require `SetDisablePauseUXAccess = 1` for the managed workstation scope. If it is not already enforced, use a separate Settings Catalog profile. Avoid duplicate or contradictory policy ownership. The proposed manual-scan setting is `SetDisableUXWUAccess = 0`; confirm this choice before implementing it. See [additional settings](12-additional-windows-update-settings.md).
+
 ## Acceptance
 
 Validate every test in [08 — Validation](08-validation.md) before calling the design production-ready. Never create competing update rings to override a service-managed policy without a documented supported method.
