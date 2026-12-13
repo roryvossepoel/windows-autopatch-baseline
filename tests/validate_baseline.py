@@ -11,6 +11,15 @@ assert baseline["autopatchGroup"]["enabledUpdateTypes"] == ["Quality updates", "
 assert baseline["autopatchGroup"]["driverApprovalRecommendation"]["method"] == "Automatically approve"
 assert baseline["autopatchGroup"]["driverApprovalRecommendation"]["appliesTo"] == ["Test", "Ring1", "Ring2", "Ring3", "Last"]
 assert baseline["autopatchGroup"]["edgeChannelRecommendation"]["channel"] == "Stable"
+feature = baseline["autopatchGroup"]["featureUpdateRecommendation"]
+assert feature["managementEnabled"] and feature["mode"] == "fixed-approved-target"
+assert feature["referenceTargetVersion"] == baseline["commonSettings"]["featureUpdateTargetVersion"]
+assert feature["automaticallyAdvanceTarget"] is False
+assert feature["referenceTargetIsPermanent"] is False
+assert feature["automaticallyUpgradeBelowTargetWhenEligible"] is True
+assert feature["allowDowngrade"] is False
+assert feature["updateGroupTargetAfterRollout"] is True
+assert all(r["featureDeferralDays"] == 0 for r in rings + baseline["systemRingSettings"])
 assert all(r["edgeChannel"] == "Stable" for r in rings)
 assert [r["name"] for r in rings] == ["Ring1", "Ring2", "Ring3"]
 assert strategy["fixedPercentages"] is False

@@ -19,3 +19,6 @@ Reference review: 2026-12-13. Microsoft documentation evolves; verify current po
 - [Windows release health](https://learn.microsoft.com/windows/release-health/)
 
 - [Register devices with Autopatch groups — dynamic pool and rounding](https://learn.microsoft.com/windows/deployment/windows-autopatch/deploy/windows-autopatch-register-devices)
+
+- [Configure Windows feature update policies](https://learn.microsoft.com/en-us/intune/device-updates/windows/configure-feature-update-policy)
+- [Manage Windows feature updates](https://learn.microsoft.com/en-us/intune/device-updates/windows/manage-feature-updates)

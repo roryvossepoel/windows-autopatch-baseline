@@ -37,6 +37,8 @@ Enable all five update types in the Windows Autopatch group.
 | Microsoft 365 apps updates | Enabled |
 | Microsoft Edge updates | Enabled |
 
+For feature updates, keep a fixed, supported Windows target version (current reference: **Windows 11, version 25H2**). Do not automatically advance to a newly released Windows version. Use a separately planned, phased feature update release before advancing the Autopatch group's target version. Devices below the configured target can still be upgraded automatically to that target. See [Feature updates](docs/09-other-update-workloads.md#feature-updates).
+
 For driver updates, select **Automatically approve** in every deployment ring. This setting applies to recommended drivers. Other drivers can be approved manually when needed. The separate driver deferrals in the release schedule remain applicable.
 
 For Microsoft Edge updates, select **Stable** for Ring1, Ring2 and Ring3. All devices in the active rings remain on the production channel; deployment rings do not require a separate Edge preview channel. Test and Last remain unused.

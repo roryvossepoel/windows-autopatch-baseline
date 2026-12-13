@@ -20,7 +20,20 @@ Values are in days. Ring1 and Ring2 have the same driver deferral; no separate d
 
 ## Feature updates
 
-Current observed target: **Windows 11, version 25H2**. This is a version-specific setting, not a permanently fixed target. The Autopatch group targets devices below that version; devices already at the target or above remain on their current version. A separate controlled feature rollout is appropriate before raising the target broadly.
+**Baseline recommendation:** Enable feature update management, but pin the Autopatch group to a deliberately selected, supported Windows target version. The current reference configuration targets **Windows 11, version 25H2**. The design principle is a fixed, approved target, not a permanent requirement to stay on 25H2.
+
+The generated feature update policy brings eligible devices below the target version up to that version. It prevents devices already at the target from moving to an unapproved newer feature release. Devices already running a newer version are not downgraded. Safeguard holds, device readiness and conflicting feature update policies must be considered. Monthly quality updates continue independently.
+
+| Device or release scenario | Expected behavior |
+|---|---|
+| Device below approved target | Offered the approved target automatically when eligible. |
+| Device at approved target | Remains on the approved version; continues quality servicing. |
+| Microsoft releases a newer Windows version | Not offered under this policy merely because it has been released. |
+| Device above approved target | Remains on its current version; no downgrade. |
+
+### Release schedules
+
+Keep feature update deferrals at zero, as recommended by Microsoft when using feature update policies. The policy controls the offered version and release timing; the update ring controls client-side enforcement and restart behavior once a feature update is offered.
 
 | Ring | Deferral | Deadline | Grace period |
 |---|---:|---:|---:|
@@ -29,6 +42,17 @@ Current observed target: **Windows 11, version 25H2**. This is a version-specifi
 | Ring2 | 0 | 5 | 1 |
 | Ring3 | 0 | 5 | 2 |
 | Last | 0 | 5 | 2 |
+
+### Controlled upgrade to a new Windows version
+
+1. Review the support lifecycle, known issues, compatibility and business readiness of the proposed target.
+2. Create a custom Windows feature update release in Windows Autopatch. Plan phased availability for Ring1, Ring2 and Ring3 separately from the monthly quality update schedule. Do not populate Test or Last.
+3. Monitor installation and restart status and actively collect participant feedback before advancing the rollout. Respect applicable safeguard holds.
+4. After the rollout is complete, update the Autopatch group's target version to the new approved release.
+
+Do not simply raise the group's target to start a new rollout: Microsoft's Autopatch group policy uses immediate availability for eligible devices below the target. During a custom release, the targeted rings are removed from the group's feature update policy assignment as part of the service's release workflow. Review the effective assignments and ensure that the steady-state target is restored or updated when the rollout is complete. Review other feature update policies for overlapping newer targets. A fixed target is not a substitute for timely lifecycle management.
+
+Sources: [Autopatch group policies](https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-groups-policies), [Configure Windows feature update policies](https://learn.microsoft.com/en-us/intune/device-updates/windows/configure-feature-update-policy), [Manage Windows feature updates](https://learn.microsoft.com/en-us/intune/device-updates/windows/manage-feature-updates).
 
 ## Microsoft 365 Apps updates
 

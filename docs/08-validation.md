@@ -12,6 +12,8 @@
 | A04 | Combine dynamic distribution and assigned IT group in Ring1 | Ring1 contains both automatically selected regular devices and explicitly assigned IT devices; assigned devices are excluded from the dynamic pool; no duplicate membership; percentages total 100% of the dynamic pool |
 | A05 | Combine dynamic distribution and assigned business group in Ring2 | Ring2 contains automatically selected devices and assigned application administrator/key user workstations; assigned devices excluded from dynamic pool |
 | A06 | Verify participation and reporting process | Ring1 and Ring2 participants understand their role and the agreed incident route; update owner can receive and triage reports in time for subsequent rollout |
+| F01 | Verify fixed feature update target | Eligible devices below target can upgrade; devices at target do not receive unapproved newer versions; devices above target are not downgraded |
+| F02 | Verify controlled feature update release | New version is deployed through a separately planned custom release; target version and effective assignments are verified after rollout completion |
 | Q01 | Assign per-ring cloud quality policies | One effective policy per device, matching target group and approvals |
 | Q02 | Compare cloud and client deferrals | Cloud timing wins for supported releases; no additive delay |
 | Q03 | Validate .NET Framework handling | Supported releases follow cloud policy; 3.5 follows client settings |

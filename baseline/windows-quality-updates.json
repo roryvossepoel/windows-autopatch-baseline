@@ -203,6 +203,19 @@
       ],
       "status": "confirmed-baseline-recommendation",
       "unusedRingChannels": "Recorded for completeness; not endpoint requirements"
+    },
+    "featureUpdateRecommendation": {
+      "managementEnabled": true,
+      "mode": "fixed-approved-target",
+      "referenceTargetVersion": "Windows 11, version 25H2",
+      "referenceTargetIsPermanent": false,
+      "automaticallyUpgradeBelowTargetWhenEligible": true,
+      "automaticallyAdvanceTarget": false,
+      "allowDowngrade": false,
+      "newVersionRollout": "Custom Windows feature update release",
+      "updateGroupTargetAfterRollout": true,
+      "reviewSupportLifecycle": true,
+      "status": "confirmed-baseline-recommendation"
     }
   },
   "distributionStrategy": {

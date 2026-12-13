@@ -16,7 +16,7 @@ The values below are transcribed from the saved Autopatch group and generated po
 | Feature update deadline | 5 | 5 | 5 | 5 | 5 |
 | Feature update grace period | 0 | 1 | 1 | 2 | 2 |
 
-Quality and driver updates have separate availability deferrals but share the deadline and grace period. Feature updates have separate deadlines and grace periods. Test and Last retain their generated settings despite being unused.
+Quality and driver updates have separate availability deferrals but share the deadline and grace period. Feature updates have separate deadlines and grace periods. All five rings retain a feature update deferral of zero because the feature update policy, not the ring deferral, controls the eligible Windows target version and release availability. A zero deferral does not authorize an upgrade to an unapproved newer Windows version. See [Feature updates](09-other-update-workloads.md#feature-updates). Test and Last retain their generated settings despite being unused.
 
 ## Windows update installation, reboot, and notification behavior
 
