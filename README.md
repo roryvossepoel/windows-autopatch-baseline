@@ -1,6 +1,10 @@
 # Windows Autopatch Baseline
 
-A practical reference configuration for Windows 11 quality updates with Microsoft Intune and Windows Autopatch. Designed for a fast, predictable rollout and a transparent end-user restart experience.
+**Windows Autopatch — The Ultimate Guide**
+
+An independent, living reference guide for Windows Autopatch, Windows Update management and modern Windows servicing. Understand the technology, implement a practical configuration baseline, and stay current with changes from Microsoft.
+
+The repository retains its baseline name. The Ultimate Guide is the broader documentation concept; the versioned baseline remains its implementation reference.
 
 > **Status: v0.4.0 draft — group and release schedule configuration observed in Intune; quality approval details and client behavior pending.** An independent community baseline, not an official Microsoft standard. Review the [validation plan](docs/08-validation.md) before deploying.
 
@@ -86,6 +90,10 @@ flowchart TD
 
 Cloud quality update policies govern release approvals and availability. Update rings govern client-side update behavior, deadlines and restarts. Cloud quality deferrals override client deferrals; they do not add together.
 
+## Stay current
+
+The guide is intended to be maintained continuously. See [Maintenance and source monitoring](docs/16-maintenance.md) and [Microsoft documentation and blogs](docs/sources.md). New announcements do not automatically change the recommended configuration. Scheduled source monitoring is not yet enabled.
+
 ## Documentation
 
 | Guide | Purpose |
@@ -105,7 +113,8 @@ Cloud quality update policies govern release approvals and availability. Update 
 | [Readiness and migration](docs/13-readiness-and-migration.md) | Prerequisites, supported scope and controlled migration |
 | [Troubleshooting](docs/14-troubleshooting.md) | Read-only diagnostics and failure-stage triage |
 | [Publication roadmap](docs/15-publication-roadmap.md) | Remaining work, validation gates and release criteria |
-| [Microsoft references](docs/sources.md) | Official documentation |
+| [Maintenance and source monitoring](docs/16-maintenance.md) | Official sources, review cadence and controlled changes |
+| [Microsoft documentation and blogs](docs/sources.md) | Official documentation, release information and selected product-team posts |
 
 The [machine-readable baseline](baseline/windows-quality-updates.json) is a reference manifest, **not an importable Intune or Graph payload**. Run `python tests/validate_baseline.py` to check internal consistency.
 

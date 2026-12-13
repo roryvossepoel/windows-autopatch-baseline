@@ -24,6 +24,7 @@ Every setting should have a policy owner, exact UI name, effective value, scope,
 | P1 | Reporting and compliance | Define numerator, denominator, freshness, target, exceptions, failure triage and evidence. Separate security update installation from restart completion. |
 | P1 | Implementation assets | Publish reviewed reference JSON and human-readable settings catalog matrix; add read-only validation tooling, tests and safe migration examples. Do not label the current JSON an importable Intune payload. |
 | P1 | Policy reference and glossary | Each setting has official sources, applicable OS/edition and date reviewed. Document deliberately unconfigured settings and legacy policies to avoid. |
+| P1 | Continuous maintenance | Assign review ownership and implement source monitoring; track source changes separately from baseline decisions. See [maintenance](16-maintenance.md). |
 | P2 | Documentation website | Build and test a site from the canonical Markdown source; add search, navigation and responsive accessible diagrams. |
 | P2 | Calculators | Ring sizing from dynamic pool plus assigned devices; restart timeline from device events, timezone and configured values, explicitly illustrative. |
 | P2 | Translations | English canonical source first. Add reviewed translations with locale and source revision tracking. |

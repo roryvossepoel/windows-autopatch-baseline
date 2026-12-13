@@ -4,7 +4,7 @@ Status: proposal only. No site, publication workflow, repository visibility chan
 
 ## Goal
 
-Turn the existing repository into a readable, searchable, English-first reference website. Preserve the Markdown documentation as the canonical source; do not maintain a second copy of policy explanations in web pages.
+Turn the existing repository into a readable, searchable, English-first living reference website titled **Windows Autopatch — The Ultimate Guide**. Organize it around Understand, Implement and Stay current. Preserve the Markdown documentation as the canonical source; do not maintain a second copy of policy explanations in web pages.
 
 ## Information architecture
 
@@ -17,7 +17,8 @@ Turn the existing repository into a readable, searchable, English-first referenc
 | User experience | Restart flow, notifications, original screenshots, participant emails |
 | Operate | Monitoring, compliance, emergency procedures, troubleshooting |
 | Tools | Future interactive ring sizing and restart timeline calculators; reference manifest |
-| References | Microsoft documentation, glossary, releases, contributions, known limitations |
+| Stay current | Maintenance, recent changes, release information and review status |
+| References | Microsoft documentation, official product-team blogs, contributions and known limitations |
 
 ## Landing page
 

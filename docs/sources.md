@@ -59,3 +59,31 @@ Reference review: 2026-12-13. Microsoft documentation evolves; verify current po
 - [MDM diagnostic logs](https://learn.microsoft.com/en-us/windows/client-management/mdm/diagnose-mdm-failures-in-windows-10)
 - [Autopatch deployment troubleshooting](https://learn.microsoft.com/en-us/windows/deployment/update/deployment-service-troubleshoot)
 - [Quality and feature update reporting](https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/operate/windows-autopatch-wqu-reports-overview)
+
+## Official Microsoft product-team blogs
+
+| Source | Relevance |
+|---|---|
+| [Windows IT Pro Blog](https://techcommunity.microsoft.com/category/windows/blog/windows-itpro-blog) | Autopatch, Windows servicing and enterprise Windows management |
+| [Microsoft Intune Blog](https://techcommunity.microsoft.com/category/microsoftintune/blog/microsoftintuneblog) | Intune product announcements and management capabilities |
+| [Intune Customer Success](https://techcommunity.microsoft.com/category/microsoftintune/blog/IntuneCustomerSuccess) | Technical guidance, support and rollout considerations |
+| [Windows Experience Blog](https://blogs.windows.com/windowsexperience/) | Windows platform announcements relevant to servicing |
+| [Microsoft Edge Blog](https://blogs.windows.com/msedgedev/) | Browser platform and enterprise management developments |
+
+### Selected reading
+
+| Microsoft article | Date | Why it matters |
+|---|---|---|
+| [Granular controls for multiple updates in Windows Autopatch](https://techcommunity.microsoft.com/blog/Windows-ITPro-blog/granular-controls-for-multiple-updates-in-windows-autopatch/4572668) | November 2026 | Explains quality approvals, cloud deferral precedence, .NET Framework and QMR controls. Relevant to the quality policy matrix. |
+| [Configure Windows quality update experience during OOBE](https://techcommunity.microsoft.com/blog/windows-itpro-blog/configure-windows-quality-update-experience-during-oobe/4580795) | 10 December 2026 | Describes the new OOBE skip-timer policy. Candidate for separate provisioning guidance; not an approved baseline setting. |
+
+## Ongoing monitoring entry points
+
+- [Microsoft Intune What's new](https://learn.microsoft.com/en-us/intune/whats-new/)
+- [Microsoft Intune In development](https://learn.microsoft.com/en-us/intune/whats-new/in-development)
+- [Windows message center](https://learn.microsoft.com/en-us/windows/release-health/windows-message-center)
+- [Microsoft Security Response Center Security Update Guide](https://msrc.microsoft.com/update-guide)
+- [Microsoft 365 Apps update history](https://learn.microsoft.com/en-us/officeupdates/update-history-microsoft365-apps-by-date)
+- [Microsoft Edge Stable release notes](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-stable-channel)
+
+See [Maintenance and source monitoring](16-maintenance.md) for source review cadence and decision rules. A blog announcement is not, by itself, evidence of tenant availability or successful validation.
