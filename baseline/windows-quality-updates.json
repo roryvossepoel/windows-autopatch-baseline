@@ -371,17 +371,40 @@
     },
     "manualScanAccess": {
       "csp": "Update/SetDisableUXWUAccess",
-      "value": null,
+      "value": 0,
       "recommendedValue": 0,
-      "status": "Proposed; awaiting confirmation"
+      "status": "Baseline design choice; verify effective applied policy"
     },
     "optionalContent": {
       "csp": "Update/AllowOptionalContent",
       "value": null,
-      "status": "Separate policy; not confirmed"
+      "status": "Proposed; awaiting review",
+      "recommendedValue": 0
     },
     "policyOwnership": "Configure only when not already enforced by the generated policy; avoid conflicts",
-    "reference": "docs/12-additional-windows-update-settings.md"
+    "reference": "docs/12-additional-windows-update-settings.md",
+    "proposedControls": [
+      {
+        "csp": "Update/AllowTemporaryEnterpriseFeatureControl",
+        "recommendedValue": 0,
+        "status": "Proposed; effective policy owner and value to be validated"
+      },
+      {
+        "csp": "Update/DisableWUfBSafeguards",
+        "recommendedValue": 0,
+        "status": "Proposed; effective policy owner and value to be validated"
+      },
+      {
+        "csp": "Update/ManagePreviewBuilds",
+        "recommendedValue": 0,
+        "status": "Proposed; effective policy owner and value to be validated"
+      },
+      {
+        "csp": "Update/NoUpdateNotificationsDuringActiveHours",
+        "recommendedValue": 0,
+        "status": "Proposed; effective policy owner and value to be validated"
+      }
+    ]
   },
   "microsoftGuidance": {
     "reviewedOn": "2026-12-13",
@@ -391,5 +414,12 @@
     ],
     "legacyWindows10UpdateBaselineDeploy": false,
     "comparisonDocument": "docs/12-additional-windows-update-settings.md"
+  },
+  "qmrServiceBehavior": {
+    "cloudRemediation": "Automatically enabled on Autopatch-enrolled devices",
+    "autoRemediation": "Automatically enabled on Autopatch-enrolled devices",
+    "supplementaryRecoveryCspRequired": false,
+    "approvalOwner": "Windows quality update policy",
+    "source": "https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/manage/windows-autopatch-quick-machine-recovery-updates"
   }
 }

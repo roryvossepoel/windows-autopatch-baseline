@@ -62,7 +62,7 @@ Read [Deployment timelines](docs/04-deployment-timelines.md) for time-zone conve
 
 ## Additional Windows Update settings
 
-The baseline disables user-initiated update pauses. Manual checking for eligible updates is recommended to remain available, subject to confirmation of the desired configuration. Both settings are independent of cloud release approvals. See [Microsoft guidance and additional Windows Update settings](docs/12-additional-windows-update-settings.md).
+The baseline disables user-initiated update pauses. Manual checking for eligible updates remains available as a design choice. Both settings are independent of cloud release approvals. Further recommended effective client settings are documented for review; configure only settings not already owned by another policy. See [Microsoft guidance and additional Windows Update settings](docs/12-additional-windows-update-settings.md).
 
 ## Architecture
 
@@ -102,6 +102,9 @@ Cloud quality update policies govern release approvals and availability. Update 
 | [Other update workloads](docs/09-other-update-workloads.md) | Driver, feature, Microsoft 365 Apps and Edge configuration |
 | [Participation and communication](docs/10-participation.md) | IT and business participant responsibilities and invitation emails |
 | [Microsoft guidance and additional settings](docs/12-additional-windows-update-settings.md) | Microsoft recommendations, user pause restrictions and manual update access |
+| [Readiness and migration](docs/13-readiness-and-migration.md) | Prerequisites, supported scope and controlled migration |
+| [Troubleshooting](docs/14-troubleshooting.md) | Read-only diagnostics and failure-stage triage |
+| [Publication roadmap](docs/15-publication-roadmap.md) | Remaining work, validation gates and release criteria |
 | [Microsoft references](docs/sources.md) | Official documentation |
 
 The [machine-readable baseline](baseline/windows-quality-updates.json) is a reference manifest, **not an importable Intune or Graph payload**. Run `python tests/validate_baseline.py` to check internal consistency.

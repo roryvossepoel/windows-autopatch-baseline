@@ -42,9 +42,9 @@ Source: [Update CSP](https://learn.microsoft.com/en-us/windows/client-management
 
 ## User access to Check for updates
 
-**Proposed recommendation, pending confirmation:** keep manual scanning and installation of eligible updates available on personal managed workstations.
+**Baseline design choice:** keep manual scanning and installation of eligible updates available on personal managed workstations. Validate the effective client policy before declaring the setting deployed.
 
-| Configuration surface | Setting | Proposed value |
+| Configuration surface | Setting | Required value |
 |---|---|---|
 | Settings Catalog | Remove access to use all Windows Update features | Disabled |
 | Update ring | Option to check for Windows updates | Enable |
@@ -52,9 +52,59 @@ Source: [Update CSP](https://learn.microsoft.com/en-us/windows/client-management
 
 Value 1 removes user access to manual scanning, downloading and installation in the Windows Update interface. It does not stop automatic servicing. Microsoft describes blocking this access for shared devices where user actions cause disruption, and for WSUS scenarios. The ordinary information-worker baseline does not need to prevent a user from initiating an otherwise permitted update scan.
 
-A scan is not an approval override. Cloud-managed releases remain governed by their approval and deferral policy; feature updates remain constrained by the applicable target policy. Validate manual scans against the effective policies on a pilot device. Optional updates and early feature rollouts are controlled separately, including by AllowOptionalContent; enabling manual scan access does not itself enable optional content. No optional-content policy value has yet been confirmed.
+A scan is not an approval override. Cloud-managed releases remain governed by their approval and deferral policy; feature updates remain constrained by the applicable target policy. Validate manual scans against the effective policies on a pilot device. Optional updates and early feature rollouts are controlled separately, including by AllowOptionalContent; enabling manual scan access does not itself enable optional content. The proposed optional-content value is documented below and awaits confirmation.
 
 Sources: [Update CSP](https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-update#setdisableuxwuaccess), [Intune update ring settings](https://learn.microsoft.com/en-us/intune/device-updates/windows/ref-update-ring-settings), [device-type recommendations](https://learn.microsoft.com/en-us/windows/deployment/update/configure-policies-different-device-types), [quality update policies](https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview).
+
+## Additional policy recommendations — review before adoption
+
+The following are proposed effective values for standard managed Windows 11 devices across Ring1, Ring2 and Ring3, not confirmed tenant settings or a claim that Microsoft mandates every value. Verify platform support, policy ownership and defaults before explicitly configuring them.
+
+| Windows policy / Settings Catalog setting | Device CSP | Proposed effective value | Purpose |
+|---|---|---|---|
+| Allow Optional Content | Update/AllowOptionalContent | 0 — Don't receive optional updates | Prevent user selection of optional cumulative previews and accelerated optional feature delivery. Cloud release approval is separate. |
+| Allow Temporary Enterprise Feature Control | Update/AllowTemporaryEnterpriseFeatureControl | 0 — Not allowed | Retain default commercial control over features shipped disabled through servicing. Not a blanket block on new features. |
+| Disable safeguards for Feature Updates | Update/DisableWUfBSafeguards | 0 — Safeguards enabled | Retain protection against known feature-upgrade compatibility issues. |
+| Manage Preview Builds | Update/ManagePreviewBuilds | 0 — Disable Preview builds | Keep active rings on production Windows builds. Use a separate, authorized Insider lab if needed. |
+| No update notifications during active hours | Update/NoUpdateNotificationsDuringActiveHours | 0 — Disabled | Preserve visibility of relevant update notifications during working hours. |
+
+Default behavior may already satisfy a recommendation; an explicit Settings Catalog setting is not always necessary. Do not duplicate settings owned by an Autopatch-generated ring. Review the current [Update CSP](https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-update) and [MDM policy guidance](https://learn.microsoft.com/windows/deployment/update/waas-wufb-csp-mdm).
+
+### Optional content and new features
+
+AllowOptionalContent = 0 is the proposed default behavior. Values 1, 2 and 3 allow automatic optional content with CFRs, automatic optional cumulative updates without CFRs, or user selection respectively. CFR means controlled feature rollout. The latest-updates toggle in Settings is distinct from Check for updates. Cloud-managed releases still require cloud approval. Temporary enterprise feature control applies only to commercially controlled features shipped disabled through servicing. It does not prevent every feature change or replace feature target policies.
+
+### Verify settings already owned by the update rings
+
+| Setting | Effective target / review | CSP |
+|---|---|---|
+| Microsoft product updates | Allow; observed on and managed in supplied Windows UI, verify owner | Update/AllowMUUpdateService = 1 |
+| Windows drivers | Allow; do not block recommended drivers approved by the driver policy | Update/ExcludeWUDriversInQualityUpdate = 0 |
+| Feature update uninstall period | Proposed 30 days; disk space and rollback file availability still matter | Update/ConfigureFeatureUpdateUninstallPeriod |
+| Auto reboot before deadline | Proposed Yes; effective quality and feature flags still to be verified | Update/ConfigureDeadlineNoAutoRebootForQualityUpdates and Update/ConfigureDeadlineNoAutoRebootForFeatureUpdates = 0 |
+| Update notifications | Default; observed ring summary | Update/UpdateNotificationLevel = 0 |
+| Active hours | Intelligent/dynamic where suitable; verify effective configuration | Review ActiveHoursStart, ActiveHoursEnd, ActiveHoursMaxRange |
+
+Do not use legacy engaged-restart policies or obsolete restart-warning policies to create extra timers. Microsoft recommends current compliance deadline policies instead.
+
+### User-controlled restart notification preference
+
+The Windows Update > Advanced options toggle **Notify me when a restart is required to finish updating** is off by default. Microsoft explicitly states that it is user-controlled, not configurable by IT administrators. The supplied screenshot showed it off and available to the user. Off does not disable mandatory restart warnings. Keep Default notifications and explain the choice to users; see [end-user experience](05-end-user-experience.md). Do not use unsupported registry modifications to force the preference.
+
+The separate **Get me up to date** toggle was shown off and unavailable by organization policy. The screenshot confirms the displayed state but not the responsible effective setting. Verify the policy owner before recording its CSP.
+
+### Environment-dependent configuration
+
+| Area | Guidance |
+|---|---|
+| Delivery Optimization | Design for office networks, VPN, remote and metered links; avoid a universal download mode without assessing network topology. |
+| Power and sleep | Assess device availability, Modern Standby, energy policies and charging behavior; educate users to leave devices connected to power when appropriate. |
+| Diagnostic data | Ensure the Required level and supported reporting prerequisites; review local privacy requirements. |
+| Microsoft Account Sign-In Assistant | Ensure the service is not disabled; preserve supported service configuration. |
+| QMR | Autopatch automatically enables cloud and automatic remediation on enrolled devices. Do not add a competing Recovery CSP to enable or disable them. Approve or pause remediations in the quality update policy. |
+| Specialized workloads | Shared devices, kiosks, VDI, clinical and industrial workstations require a separate suitability assessment. |
+
+See [readiness and migration](13-readiness-and-migration.md) and [Microsoft QMR guidance](https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/manage/windows-autopatch-quick-machine-recovery-updates).
 
 ## Policy ownership
 

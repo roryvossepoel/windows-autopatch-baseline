@@ -6,6 +6,8 @@ Perform the first deployment in a lab or limited pilot. The baseline is document
 
 ## Prerequisites
 
+Complete the [readiness and migration checklist](13-readiness-and-migration.md) first. Use the [troubleshooting guide](14-troubleshooting.md) for diagnostic evidence.
+
 - Confirm current Windows Autopatch licensing and tenant prerequisites, app-only authentication and device readiness.
 - Inventory existing update rings, quality policies, expedited deployments, feature policies and GPO/CSP configurations.
 - Prepare device-based source groups and two dedicated assigned groups containing selected IT workstations (Ring1) and business workstations (Ring2). Invite participants and agree on immediate issue reporting using the [participation guidance](10-participation.md). Avoid conflicting assignments across deployment rings or Autopatch groups; the same selected IT devices may also belong to the dynamic source group.
@@ -31,7 +33,7 @@ Example naming: AP-Windows11-InformationWorker (Autopatch group), QUP-Windows11-
 
 ## Additional Windows Update settings
 
-Verify the generated Autopatch policies and existing Settings Catalog/GPO profiles. Require `SetDisablePauseUXAccess = 1` for the managed workstation scope. If it is not already enforced, use a separate Settings Catalog profile. Avoid duplicate or contradictory policy ownership. The proposed manual-scan setting is `SetDisableUXWUAccess = 0`; confirm this choice before implementing it. See [additional settings](12-additional-windows-update-settings.md).
+Verify the generated Autopatch policies and existing Settings Catalog/GPO profiles. Require `SetDisablePauseUXAccess = 1` for the managed workstation scope. If it is not already enforced, use a separate Settings Catalog profile. Avoid duplicate or contradictory policy ownership. Keep manual scan access available (`SetDisableUXWUAccess = 0`). Review the other proposed effective settings and validate ownership before configuring a separate profile. See [additional settings](12-additional-windows-update-settings.md).
 
 ## Acceptance
 

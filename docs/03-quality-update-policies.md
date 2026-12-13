@@ -46,7 +46,7 @@ The normal quarterly cadence is a baseline update followed by two hotpatch month
 
 ## Quick machine recovery
 
-Cloud quality policy approves Microsoft recovery fixes; QMR device configuration and Windows RE readiness are separate considerations. A boot-critical incident may justify immediate approval rather than waiting for the staged schedule. Test recovery only in an isolated lab.
+Windows Autopatch automatically enables cloud remediation and automatic remediation on enrolled devices. Autopatch takes precedence over local Recovery CSP, GPO and script configuration for these controls; a supplemental Recovery CSP is not required. Approve or pause Microsoft remediation releases in the cloud quality policy. Windows RE readiness and recovery network access must still be verified. A boot-critical incident may justify immediate approval rather than waiting for the staged schedule. Test recovery only in an isolated lab.
 
 ## Conflicts and exceptions
 

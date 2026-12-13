@@ -19,7 +19,7 @@
 | Q03 | Validate .NET Framework handling | Supported releases follow cloud policy; 3.5 follows client settings |
 | Q04 | Validate Hotpatch and quarterly baseline | Eligible vs noneligible device behavior; restart requirements |
 | Q05 | Validate security/non-security OOB approval | Effective approval mode and deferral; no unplanned optional deployment |
-| Q06 | Verify QMR settings | Recovery readiness and approved remediation behavior in isolated lab |
+| Q06 | Verify QMR settings | Autopatch-managed enablement, WinRE and recovery connectivity, approved remediation behavior in isolated lab; no competing Recovery CSP |
 | T01 | Immediate versus delayed scan/installation | Discovery, restart-pending and effective deadline evidence |
 | T02 | Offline device returns Monday | Countdown starts at actual discovery if never offered before |
 | T03 | Local time zone and publication timing | Record release UTC, device time zone and actual first scan; compare office-hours devices with overnight-online devices; verify daylight saving and weekend behavior |
@@ -32,7 +32,8 @@
 | U05 | Early automatic restart | Observed behavior outside active hours |
 | U06 | Capture original Windows 11 25H2 screenshots for each restart stage | Sanitized local screenshots with build and timing metadata; see [capture checklist](assets/restart-notifications/README.md). Original screenshots are pending. |
 | O01 | Pause and early approval in lab | No new offerings after pause when applicable; audit evidence |
-| O02 | Verify additional Windows Update settings | User pause access removed; effective CSP and assignments verified; no conflicting policies |
+| O02 | Verify additional Windows Update settings | User pause access removed, manual scan available; effective CSP and assignments verified; no conflicting policies |
+| O03 | Validate additional proposed client controls after approval | Optional content, preview builds, safeguards, feature control and notification visibility match the chosen effective values |
 | U07 | Test manual update scan if allowed | Eligible approved update is offered; future/deferred and unapproved cloud-managed releases remain unavailable; record actual behavior |
 
 ## Record template

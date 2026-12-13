@@ -165,8 +165,8 @@ References: [Windows release cycle — OOB](https://learn.microsoft.com/en-us/wi
 
 **How it is managed:** Two different controls are involved:
 
-1. Device-side QMR configuration determines whether and how the device connects to Windows Update and attempts recovery from WinRE.
-2. The cloud quality update policy controls approval and deferral of Microsoft-provided QMR fixes. Client configuration does not bypass the cloud approval requirement on governed devices.
+1. On Windows Autopatch-enrolled devices, the service automatically enables cloud remediation and automatic remediation. These settings take precedence over device-side Recovery CSP, GPO and script settings.
+2. The cloud quality update policy controls approval and deferral of Microsoft-provided QMR fixes. Use approval or pause to control which remediations are delivered. A supplemental Recovery CSP is not required for these two enablement controls.
 
 ```mermaid
 flowchart LR
@@ -180,7 +180,7 @@ flowchart LR
 
 **What users experience:** An affected device is already unable to start normally. Recovery may be automatic or require user/IT intervention according to configuration and available network access. The device restarts after applying remediation; recovery is best effort, not guaranteed.
 
-**Baseline context:** Approval settings are still pending confirmation. Verify WinRE, connectivity and recovery configuration separately. Test boot-failure recovery in an isolated lab.
+**Baseline context:** Approval settings are still pending confirmation. Verify WinRE and recovery connectivity separately; do not deploy competing Recovery CSP settings. Test boot-failure recovery in an isolated lab.
 
 References: [Quick machine recovery](https://learn.microsoft.com/en-us/windows/configuration/quick-machine-recovery/), [QMR updates in Windows Autopatch](https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/monitor/windows-autopatch-quick-machine-recovery-updates).
 

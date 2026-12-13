@@ -9,7 +9,9 @@ strategy = baseline["distributionStrategy"]
 assert baseline["referenceOnly"] is True
 assert baseline["additionalWindowsUpdateSettings"]["userPauseAccess"]["value"] == 1
 assert baseline["additionalWindowsUpdateSettings"]["manualScanAccess"]["recommendedValue"] == 0
-assert baseline["additionalWindowsUpdateSettings"]["manualScanAccess"]["value"] is None
+assert baseline["additionalWindowsUpdateSettings"]["manualScanAccess"]["value"] == 0
+assert baseline["additionalWindowsUpdateSettings"]["optionalContent"]["recommendedValue"] == 0
+assert baseline["qmrServiceBehavior"]["supplementaryRecoveryCspRequired"] is False
 assert baseline["autopatchGroup"]["enabledUpdateTypes"] == ["Quality updates", "Feature updates", "Driver updates", "Microsoft 365 apps updates", "Microsoft Edge updates"]
 assert baseline["autopatchGroup"]["driverApprovalRecommendation"]["method"] == "Automatically approve"
 assert baseline["autopatchGroup"]["driverApprovalRecommendation"]["appliesTo"] == ["Test", "Ring1", "Ring2", "Ring3", "Last"]
