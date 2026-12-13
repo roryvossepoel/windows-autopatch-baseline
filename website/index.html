@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows Autopatch | The Ultimate Guide</title>
+  <meta name="description" content="A practical Windows Autopatch configuration baseline for Microsoft Intune.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to configuration</a>
+<header><div class="shell masthead"><a class="brand" href="#main">Windows Autopatch <span>Baseline</span></a><a href="@@REPO@@">GitHub ↗</a></div></header>
+<main id="main" class="shell">
+  <div class="intro">
+    <div class="eyebrow">THE ULTIMATE GUIDE</div>
+    <h1>Configure Windows Autopatch</h1>
+    <p>Recommended Intune settings for managed Windows 11 devices.</p>
+    <div class="meta">@@VERSION@@ · Draft — device validation pending · <a href="https://intune.microsoft.com/">Open Intune ↗</a></div>
+  </div>
+  <nav aria-label="Configuration steps">
+    <a href="#group">1. Group</a><a href="#rings">2. Rings</a><a href="#types">3. Update types</a><a href="#deployment">4. Deployment</a><a href="#schedule">5. Schedule</a><a href="#quality">6. Quality policies</a><a href="#additional">7. Additional settings</a>
+  </nav>
+  <p class="preflight">Before you start: <a href="@@DOC@@/13-readiness-and-migration.md">check prerequisites and existing policies</a>. Use a pilot before production deployment.</p>
+  <section id="group">
+    <h2><span class="step">01</span> Autopatch group</h2>
+    <p class="path">Tenant administration › Windows Autopatch › Autopatch groups › Create</p>
+    @@GROUP_TABLE@@
+    <p class="note">Select the eligible device group. Autopatch creates the ring groups and update ring policies.</p>
+    <a class="detail" href="@@DOC@@/06-implementation.md">Implementation details</a> · <a class="detail" href="https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/manage/windows-autopatch-manage-autopatch-groups">Microsoft Learn ↗</a>
+  </section>
+  <section id="rings">
+    <h2><span class="step">02</span> Deployment rings and distribution</h2>
+    @@RINGS_TABLE@@
+    <p class="note"><strong>Test and Last stay empty.</strong> Assigned IT and business devices supplement the dynamic allocation and are excluded from the dynamic pool. Percentages must total 100% of that pool.</p>
+    <a class="detail" href="@@DOC@@/01-architecture.md">Sizing examples and group strategy</a> · <a class="detail" href="@@DOC@@/10-participation.md">Participant email templates</a>
+  </section>
+  <section id="types">
+    <h2><span class="step">03</span> Update types</h2>
+    @@TYPES_TABLE@@
+    <a class="detail" href="@@DOC@@/11-understanding-update-types.md">What each update type does</a>
+  </section>
+  <section id="deployment">
+    <h2><span class="step">04</span> Deployment settings</h2>
+    @@DEPLOYMENT_TABLE@@
+    <p class="note">Do not automatically advance the Windows feature target. Plan a separate phased upgrade. The reference target is not a permanent Windows version requirement.</p>
+    <a class="detail" href="@@DOC@@/09-other-update-workloads.md">Feature, driver, Office and Edge details</a>
+  </section>
+  <section id="schedule">
+    <h2><span class="step">05</span> Release schedule</h2>
+    <p class="path">Autopatch group › Release schedule</p>
+    <h3>Quality and driver updates</h3>
+    @@QUALITY_SCHEDULE@@
+    <h3>Feature updates</h3>
+    @@FEATURE_SCHEDULE@@
+    <h3>Installation, reboot and notifications</h3>
+    @@BEHAVIOR_TABLE@@
+    <p class="note">All schedule values are days. Test and Last are shown only for completeness; no devices use those settings. Cloud quality deferrals override client quality deferrals for supported releases.</p>
+    <details><summary>What do deferral, deadline and grace mean?</summary>
+      <dl><dt>Deferral</dt><dd>Wait before a release becomes eligible for offering.</dd><dt>Deadline</dt><dd>Time from first discovery before installation is required.</dd><dt>Grace period</dt><dd>Time from restart pending to manage the required restart. It can overlap the deadline; it does not prohibit earlier permitted restarts.</dd></dl>
+      <p>Windows enforces a pending restart at the later of discovery + deadline and restart pending + grace, subject to notification handling and device availability. Patch Tuesday publication is normally 10 AM US Pacific; European and Asian office devices often first detect the update on Wednesday.</p>
+      <p><a href="@@DOC@@/04-deployment-timelines.md">Worked timelines and time zones</a> · <a href="@@DOC@@/05-end-user-experience.md">Restart notifications and user experience</a></p>
+    </details>
+  </section>
+  <section id="quality">
+    <h2><span class="step">06</span> Windows quality update policies</h2>
+    <p class="path">Devices › Manage updates › Windows updates › Quality updates › Create</p>
+    <p>Create one policy per active ring and assign its matching Autopatch-generated device group.</p>
+    @@QUALITY_POLICY_TABLE@@
+    @@APPROVAL_NOTE@@
+    <p class="note">Do not add cloud and client quality deferrals together. Check the effective assignments.</p>
+    <a class="detail" href="@@DOC@@/03-quality-update-policies.md">Approval details and pending decisions</a> · <a class="detail" href="https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/operate/windows-autopatch-wqu-overview">Microsoft Learn ↗</a>
+  </section>
+  <section id="additional">
+    <h2><span class="step">07</span> Additional Windows Update settings</h2>
+    <p class="path">Devices › Windows › Configuration › Settings catalog</p>
+    <p>Configure only where the setting is not already owned by an Autopatch policy.</p>
+    @@ADDITIONAL_TABLE@@
+    <details><summary>Other recommended settings — review before adoption</summary>
+      @@PROPOSED_TABLE@@
+      <p>Verify policy ownership and applicability. These proposals are not confirmed baseline values.</p>
+    </details>
+    <a class="detail" href="@@DOC@@/12-additional-windows-update-settings.md">Microsoft guidance, CSP values and policy ownership</a>
+  </section>
+  <section class="reference">
+    <h2>Reference</h2>
+    <div class="reference-links"><a href="@@DOC@@/05-end-user-experience.md">End-user experience</a><a href="@@DOC@@/11-understanding-update-types.md">Update types</a><a href="@@DOC@@/04-deployment-timelines.md">Deployment timelines</a><a href="@@DOC@@/07-operations.md">Operations</a><a href="@@DOC@@/14-troubleshooting.md">Troubleshooting</a><a href="@@DOC@@/08-validation.md">Validation</a><a href="@@DOC@@/sources.md">Microsoft documentation and blogs</a><a href="@@REPO@@/blob/main/CHANGELOG.md">Changelog</a></div>
+  </section>
+</main>
+<footer class="shell">Independent community reference. Not a Microsoft-endorsed standard. <a href="@@REPO@@">Source on GitHub</a></footer>
+</body>
+</html>

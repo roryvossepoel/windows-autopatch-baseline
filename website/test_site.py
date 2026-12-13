@@ -1,0 +1,53 @@
+"""Verify the generated page structure and the configuration tables."""
+from html.parser import HTMLParser
+from pathlib import Path
+import json
+
+ROOT = Path(__file__).resolve().parents[1]
+source = (ROOT / "site/index.html").read_text(encoding="utf-8")
+manifest = json.loads((ROOT / "baseline/windows-quality-updates.json").read_text(encoding="utf-8"))
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = set()
+        self.anchors = []
+        self.rows = []
+        self.row = None
+        self.cell = None
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if "id" in attrs:
+            assert attrs["id"] not in self.ids
+            self.ids.add(attrs["id"])
+        if tag == "a" and attrs.get("href", "").startswith("#"):
+            self.anchors.append(attrs["href"][1:])
+        if tag == "tr":
+            self.row = []
+        if tag in ("td", "th"):
+            self.cell = []
+    def handle_data(self, data):
+        if self.cell is not None:
+            self.cell.append(data)
+    def handle_endtag(self, tag):
+        if tag in ("td", "th") and self.cell is not None:
+            self.row.append("".join(self.cell).strip())
+            self.cell = None
+        if tag == "tr":
+            self.rows.append(self.row)
+            self.row = None
+
+page = Page()
+page.feed(source)
+assert set(page.anchors) <= page.ids
+assert {"group", "rings", "types", "deployment", "schedule", "quality", "additional"} <= page.ids
+assert "@@" not in source
+assert "The Ultimate Guide" in source
+assert manifest["baselineVersion"] in source
+assert "Test (unused)" in source and "Last (unused)" in source
+assert ["Client update deferrals", "0", "0", "1", "2", "10"] in page.rows
+assert ["Driver update deferrals", "0", "1", "1", "2", "10"] in page.rows
+assert ["Hotpatch", "Enabled", "Enabled", "Enabled"] in page.rows
+assert all(r["qualityPolicy"]["approvals"] is not None for r in manifest["rings"]) or "Approval matrix pending." in source
+assert {p.name for p in (ROOT / "site").iterdir()} == {"index.html", "style.css", ".nojekyll"}
+print("Configuration page checks passed.")

@@ -124,7 +124,7 @@ Standard managed Windows 11 information-worker devices: monthly quality updates,
 
 ## Documentation website
 
-The initial Zensical website setup is available in this repository. See [website setup and preview](website/README.md) for local builds and the GitHub Pages publishing procedure. The website uses the canonical Markdown rather than a second configuration copy. Public deployment must be intentionally enabled.
+The website is a compact, configuration-first guide. Its tables are generated from the reference JSON; detailed explanations remain in the canonical Markdown. See [website setup](website/README.md) for preview and publication.
 
 ## Contributing
 

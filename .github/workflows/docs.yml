@@ -33,11 +33,10 @@ jobs:
       - name: Validate baseline and stage allowed guide sources
         run: |
           python tests/validate_baseline.py
-          python website/prepare.py
-      - name: Install documentation generator
-        run: python -m pip install -r website/requirements.txt
-      - name: Build website
-        run: zensical build --clean
+      - name: Build configuration website
+        run: python website/build.py
+      - name: Validate generated website
+        run: python website/test_site.py
       - name: Verify homepage
         run: |
           test -s site/index.html
