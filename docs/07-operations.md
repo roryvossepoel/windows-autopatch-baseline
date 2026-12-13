@@ -15,6 +15,10 @@
 
 Automatic time-based promotion is not a health-based approval gate. If pilot validation fails, operators must act before the next ring becomes eligible. The one-day separation requires adequate monitoring and a clear escalation owner.
 
+## Time-zone-aware monitoring
+
+Monthly Windows security releases normally occur at 10:00 AM US Pacific time on the second Tuesday. For many European and Asian office-hours devices, Wednesday is the first practical Ring1 detection and installation opportunity. Under the assumed 0/1/2-day quality deferrals, Ring2 may follow on Thursday and Ring3 on Friday. Do not assume that previous rings have completed installation and restart when the next becomes eligible. Keep time-zone-aware monitoring coverage, an immediate reporting route, and a named decision owner, especially ahead of weekends. The service target compliance date is distinct from actual client restart enforcement. See [Deployment timelines](04-deployment-timelines.md).
+
 ## Feature update lifecycle
 
 Keep the Autopatch group on an explicitly selected supported Windows target version. Review servicing support and application compatibility regularly and plan an upgrade before the target reaches end of support. For a new Windows version, use a custom Windows feature update release with the active rings and explicitly chosen rollout timing. Monitor readiness, safeguard holds, installation, restart and participant feedback. Update the group's minimum target only after the controlled rollout is complete. Raising the target in the group directly can make the upgrade available immediately to all eligible group members. See [Feature updates](09-other-update-workloads.md#feature-updates).

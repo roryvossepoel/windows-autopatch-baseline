@@ -1,66 +1,161 @@
 # 05 — End-user experience
 
-[Home](../README.md)
+[Home](../README.md) · [Deployment timelines and timing definitions](04-deployment-timelines.md) · [Understanding update types](11-understanding-update-types.md)
 
-Updates are installed automatically. Employees do not need to start monthly security updates manually. A restart is not always necessary. When needed, Windows provides opportunities to restart before enforcement.
+This chapter describes the Windows 11 experience when a standard managed workstation receives an update. It explains what the employee sees, which restart options exist and when the organization can enforce a restart. The notification details below are based on Microsoft's Windows 11 23H2 and later documentation; actual appearance and timing depend on the Windows build, language, effective policies, user preference and device state.
+
+## 1. Baseline configuration
+
+All five rings are configured with:
+
+| Setting | Value |
+|---|---|
+| Automatic update behavior | Automatically install and restart |
+| Install and restart option | Not applicable |
+| Notification | Default notifications |
+
+Only Ring1, Ring2 and Ring3 contain devices.
+
+The configured quality installation deadline is one day in all active rings. The grace period is one day for Ring1 and Ring2 and two days for Ring3. The detailed generated early-restart flag, active-hours configuration and notification detail dialog are not yet confirmed. Microsoft recommends allowing automatic restarts outside active hours; verify the effective setting rather than inferring it from the summary.
+
+## 2. What happens when Windows receives an update?
 
 ```mermaid
 flowchart TD
- A[Background download and install] --> B{Restart needed?}
- B -->|No| C[Update complete]
- B -->|Yes| D[Restart pending]
- D --> E{Restart before effective deadline?}
- E -->|Yes| C
- E -->|No| F[Final warning and enforced restart]
- F --> C
+ A["Update becomes available and device detects it"] --> B["Windows downloads and installs in background"]
+ B --> C{"Restart required?"}
+ C -- No --> D["Update complete"]
+ C -- Yes --> E["Restart pending: user can restart or schedule"]
+ E --> F{"Restart before enforcement?"}
+ F -- Yes --> D
+ F -- No --> G["Effective deadline reached; mandatory warning"]
+ G --> H["Windows enforces restart"]
+ H --> D
 ```
 
-## Observed configuration
-
-All rings use **Automatically install and restart**, **Not applicable** for install and restart option, and **Default notifications**. Detailed notification and early-restart/active-hours settings remain pending. The experiences below describe documented Windows behavior subject to the effective client policy, not validated observations.
-
-## What employees experience
-
-| Phase | Expected behavior | User action |
+| Stage | What the employee sees | Available action |
 |---|---|---|
-| Detection and download | Normally silent, with status visible in Windows Update. | Continue working. |
-| Installation | Background installation; resource usage may increase. | Continue working. |
-| Restart pending | Windows can show a restart toast with the deadline and available restart options. | Restart now, plan a time, or restart after active hours where offered. |
-| Reminder | Further notifications may appear if sufficient time remains. | Save work and plan restart. |
-| Approaching deadline | On Windows 11 23H2+, Microsoft documents a prominent warning 15 minutes before enforcement. | Restart, or reschedule only if permitted within remaining time. |
-| Deadline exceeded | Mandatory restart notification. Rescheduling beyond the deadline is no longer offered; Microsoft documents a 15-minute window before forced restart. | Save work, restart now or acknowledge. |
-| Completion | Device restarts and finishes update processing. | Sign in and resume work. |
-| Hotpatch without restart | OS security fix applied without a restart prompt for that update. | Usually no action. |
+| Detection and download | Normally no interruption; progress may appear in Settings > Windows Update. | Continue working. |
+| Background installation | Usually no action required. Resource usage can increase. | Continue working. |
+| Restart pending | Windows Update shows that a restart is required. Depending on user preference, a notification appears immediately or later. | Restart now, choose a time, or allow a later restart where offered. |
+| Scheduled restart | A signed-in user can receive a warning 15 minutes before the scheduled restart. | Save work; adjust schedule if still allowed. |
+| Approaching the effective deadline | A prominent centered dialog can appear 15 minutes before enforcement. | Confirm, restart now or reschedule only within the allowed time. |
+| Effective deadline passed | Mandatory restart dialog; on current Windows 11 Microsoft documents a 15-minute window before forced restart. | Save work immediately; restart now or acknowledge. No further postponement beyond the deadline. |
+| Restart and completion | Windows may display update processing during the restart; the employee signs in again. | Resume work. |
 
-## Notification preference: on versus off
+If Windows receives a restart-free Hotpatch and no other restart-requiring update is pending, the restart branch is not entered for that Hotpatch.
 
-Windows Update > Advanced options > **Notify me when a restart is required to finish updating** is user-controlled.
+## 3. How is a restart offered?
 
-| Preference | Initial notification | Normal automatic restart |
+The normal pending-restart toast appears in the notification area. Depending on the time remaining, it may show the deadline and options to restart immediately, pick a restart time or allow a restart later that evening after active hours. Employees can also open Settings > Windows Update to inspect the pending restart and available scheduling options. The exact labels and available options can differ.
+
+The following are **illustrative notification descriptions**, not screenshots or verbatim Windows UI text:
+
+| Notification type | Illustrative message | What it means |
 |---|---|---|
-| Off (default) | Pending-restart notifications generally suppressed during the first 24 hours. | May occur outside active hours during that interval. |
-| On | Toast as soon as the device enters restart pending. | Normal automatic restart is blocked for 24 hours after the notification, then permitted outside active hours. |
+| Initial toast | A restart is required to finish installing updates. | The update is installed and needs a restart. Choose a convenient time while permitted. |
+| Reminder | Restart your device before the update deadline. | Time is running out; schedule or complete the restart. |
+| Scheduled restart warning | Your device will restart in 15 minutes. | A previously scheduled restart is approaching. Save work. |
+| Approaching deadline | Restart soon to complete the update. | Windows is approaching mandatory enforcement. Limited options may remain. |
+| Mandatory restart | Your organization requires your device to restart. | The effective deadline has expired. Further postponement is not available. |
 
-Short deadline/grace settings may leave little room for reminders. For the one-day deadline in this baseline, the final warning can be the main noticeable event with notifications off. Do not promise that every user sees every notification or that everyone always has a full working day before restart. Windows version, policy, sign-in state, device availability and notification preference matter.
+Microsoft documents that centered restart dialogs remain visible until the user interacts with them. Acknowledging a mandatory dialog does not cancel the restart. If an attempted mandatory restart fails and the device is connected to power, the current Windows 11 documentation describes retries every five minutes.
 
-A signed-in user can receive a 15-minute warning before a scheduled restart. Active hours constrain ordinary automatic restarts but do not prevent enforcement after the effective deadline. Grace is not a guaranteed restart-free window if early reboot is enabled (effective flag still to be verified).
+See [Microsoft's restart notification documentation](https://learn.microsoft.com/en-us/windows/deployment/update/wufb-compliancedeadlines#user-experience-for-restart-notifications-with-compliance-deadlines) for the documented OS-specific experience.
 
-## Example employee communication
+## 4. Notification preference: on versus off
 
-> Windows security updates install automatically. If a restart is required, Windows may ask you to restart or choose a convenient restart time. Save work regularly and restart when prompted. If the restart is postponed until the deadline, Windows can restart automatically even during working hours. Some updates do not need a restart. Devices that have been off for several days may receive updates after reconnecting.
+There is a separate Windows user preference:
 
-## Screenshot evidence
+**Settings > Windows Update > Advanced options > Notify me when a restart is required to finish updating**
 
-The initial draft links to official Microsoft notification illustrations rather than inventing screenshots. See [Microsoft's restart notification examples](https://learn.microsoft.com/windows/deployment/update/wufb-compliancedeadlines#user-experience-for-restart-notifications-with-compliance-deadlines).
+This is a user-controlled preference according to Microsoft, distinct from the IT-admin-controlled update notification policy. The baseline uses Default notifications. The user's preference therefore matters.
 
-Before release 1.0, capture sanitized screenshots for:
-- Windows Update restart-pending state.
-- Initial restart toast, notification preference on and off.
-- Restart scheduling dialog.
+| Behavior | Preference off (default) | Preference on |
+|---|---|---|
+| First pending-restart notification | Normally suppressed for the first 24 hours | Toast when the device enters restart pending |
+| Ordinary automatic restart during first 24 hours | May occur outside active hours, if permitted | Suppressed for 24 hours after the initial notification |
+| After first 24 hours | Permitted automatic restart outside active hours; reminders as appropriate | Permitted automatic restart outside active hours; reminders as appropriate |
+| One-day deadline | Microsoft documents a deadline notification and a final non-dismissible 15-minute warning if still pending | Initial toast, deadline reminder and final non-dismissible 15-minute warning if still pending |
+| After effective deadline | Mandatory restart can occur | Mandatory restart can occur |
+
+The 24-hour notification preference is not an additional grace timer and must not be added to the effective deadline. The documented suppression concerns ordinary automatic restarts; it does not provide unlimited postponement of an enforced restart. Short deadlines and grace periods leave less room for intermediate notifications. A successful early restart can prevent later notifications from ever appearing.
+
+Encourage employees who prefer more advance notice to enable this preference. Do not represent it as a centrally applied baseline value or a guarantee of additional time beyond the effective deadline.
+
+## 5. When does a restart become mandatory?
+
+The installation deadline starts with the device's first discovery of the update, not when Microsoft releases it. The grace timer starts only after the update is installed and a restart is pending.
+
+```text
+effectiveDeadline = max(firstScanDiscovery + deadline,
+                        restartPending + gracePeriod)
+```
+
+Before this threshold, Windows can restart in three ways:
+
+- The employee chooses Restart now.
+- The employee schedules a restart within the permitted time.
+- Windows selects a suitable automatic restart outside active hours, if permitted by effective policy and user preference.
+
+If the early-restart option is disabled, ordinary automatic restarts are held until the effective deadline; employee-initiated restarts remain possible. The actual configured flag is still pending confirmation in this baseline.
+
+After the effective deadline expires, the update must be completed and Windows can enforce the restart regardless of active hours. On Windows 11 23H2 and later, Microsoft documents a prominent warning 15 minutes before the effective deadline and, if the restart is still pending after the deadline, a mandatory notification with a 15-minute countdown. Do not confuse these two stages or promise an exact restart minute.
+
+Active hours reduce disruption from ordinary automatic restarts. They do not prevent mandatory restart enforcement. A grace period does not prohibit earlier permitted restarts.
+
+## 6. Worked end-user example — Ring3
+
+This is illustrative, using a European office-hours device. Assume a regular monthly security release on Tuesday evening, a two-day deferral, first discovery Friday at 09:00, successful installation at 10:00, one-day deadline and two-day grace.
+
+| Time | Employee / device experience |
+|---|---|
+| Fri 09:00 | Windows detects the available update. |
+| Fri 10:00 | Update is installed; restart pending. With the user preference on, a toast can appear now. With it off, normal restart notifications are initially suppressed. |
+| Friday after work | A voluntary restart completes the update. An ordinary automatic restart may also occur if permitted and not suppressed by the user's preference. |
+| Sat 09:00 | Calculated installation deadline ends; installation already finished. |
+| Sun 10:00 | Calculated grace end and effective deadline if the device remains pending. Mandatory enforcement can occur if the device is available. |
+| Monday return, if laptop was powered off | Windows may already be past the effective deadline and can enforce a restart when possible. A new grace period is not guaranteed. |
+
+The full time-zone assumptions and late-returning laptop examples are in [Deployment timelines](04-deployment-timelines.md). These times are not a promise of service scheduling or actual notification delivery. Microsoft's Autopatch group scheduler documents Sunday deadline handling; client behavior must be validated independently.
+
+## 7. Other update types and user impact
+
+| Update | What employees usually experience |
+|---|---|
+| Standard monthly Windows security update | Background installation, usually followed by a Windows restart. |
+| Hotpatch release | No Windows restart required for that update. |
+| Hotpatch baseline | Windows restart required. |
+| .NET Framework | Background servicing; may need a restart depending on the release. |
+| OOB | May appear outside the regular monthly pattern; restart depends on the update. |
+| Quick machine recovery | Recovery from a boot problem in WinRE, not a normal desktop update toast. |
+| Feature update | Windows version upgrade, often a more noticeable installation/restart. |
+| Driver / firmware | Possible brief hardware interruption and, for some releases, restart or firmware screen. |
+| Microsoft 365 Apps | Office apps may need to close; normally no Windows restart just for Office. |
+| Microsoft Edge | Browser relaunch completes an update; normally no Windows restart just for Edge. |
+
+See [Understanding update types](11-understanding-update-types.md) for detailed explanations. Windows restart deadlines do not directly control Office app closure or Edge relaunch timing.
+
+## 8. Example employee communication
+
+> Windows security updates are installed automatically. If Windows requires a restart, please save your work and restart or choose a convenient time as soon as possible. If the restart is postponed until the mandatory deadline, Windows can restart the device even during working hours. You can enable restart notifications under Windows Update > Advanced options if you prefer more advance notice. Some updates do not need a restart. If your device has been switched off for several days, updates can be installed after you reconnect.
+
+## 9. Screenshot evidence and validation
+
+This draft explains the documented experience but does not contain fabricated Windows screenshots. Before marking the guide validated, capture sanitized real screenshots on the target Windows build of:
+
+- Windows Update restart-pending state and scheduling options.
+- Initial restart toast with the notification preference enabled.
+- Observed behavior with the preference disabled, including ordinary restart opportunities.
 - Scheduled restart warning.
-- Final 15-minute warning and mandatory restart dialog.
+- Approaching-deadline dialog and mandatory restart notification.
 - Successful completion and compliant status.
 
-Record the OS build, language, ring, policy values, notification setting and relative timestamps. See [validation](08-validation.md).
+Record the OS build, language, local time zone, effective settings, first scan, restart pending, notification times and actual restart. Test both notification preferences and early automatic restart, active hours and expired deadline behavior separately. See [Validation](08-validation.md).
 
-Sources: [Compliance deadlines and notifications](https://learn.microsoft.com/windows/deployment/update/wufb-compliancedeadlines), [Windows Update CSP configuration](https://learn.microsoft.com/windows/deployment/update/waas-wufb-csp-mdm), [Autopatch end-user experience](https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-end-user-exp).
+## Microsoft references
+
+- [Windows 11 compliance deadlines and restart notifications](https://learn.microsoft.com/en-us/windows/deployment/update/wufb-compliancedeadlines)
+- [Windows Update user notification preference and MDM settings](https://learn.microsoft.com/en-us/windows/deployment/update/waas-wufb-csp-mdm)
+- [Policies for update compliance, activity and user experience](https://learn.microsoft.com/en-us/windows/deployment/update/update-policies)
+- [Autopatch end-user experience](https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-end-user-exp)

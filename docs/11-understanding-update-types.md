@@ -58,7 +58,7 @@ Sources: [Windows release cycle](https://learn.microsoft.com/en-us/windows/deplo
 
 **What it is:** The regular cumulative Windows OS release, containing vulnerability fixes and accumulated servicing improvements. It updates the installed Windows version rather than moving the device to a new annual feature version.
 
-**When it appears:** Patch Tuesday, the second Tuesday of each month, normally at 10:00 AM Pacific time. It is cumulative: a device can generally receive the latest applicable release without installing every earlier monthly cumulative release individually.
+**When it appears:** Patch Tuesday, the second Tuesday of each month, normally at 10:00 AM Pacific time. For office-hour devices in much of Europe and Asia the first practical opportunity to detect the release is often Wednesday. See [Patch Tuesday in local time](04-deployment-timelines.md#3-patch-tuesday-in-local-time) for the time-zone table and examples. It is cumulative: a device can generally receive the latest applicable release without installing every earlier monthly cumulative release individually.
 
 **How it is managed:** A cloud quality update policy controls approval and the release deferral for supported devices. The update ring determines client installation and restart behavior, including the deadline and grace period.
 

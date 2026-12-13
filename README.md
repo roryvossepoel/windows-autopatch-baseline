@@ -47,6 +47,19 @@ For Microsoft Edge updates, select **Stable** for Ring1, Ring2 and Ring3. All de
 
 The baseline uses Windows Autopatch to manage all five workloads. Each workload has its own applicable deployment settings; selecting an update type does not imply identical release timing or restart behavior. See [other update workloads](docs/09-other-update-workloads.md).
 
+## Understanding update timing and the user experience
+
+| Term | In plain language |
+|---|---|
+| Deferral | How long to wait before an automatically approved quality release becomes available. |
+| Deadline | How much time Windows has to install the discovered update. |
+| Grace period | How much time Windows allows to manage a required restart after installation. |
+| Effective deadline | The later of the discovery-based deadline and the restart-pending-based grace period; after this point a required restart can be enforced even during active hours. |
+
+Monthly Windows security updates normally arrive on the second Tuesday at 10:00 AM US Pacific time. For office-hour devices in much of Europe and Asia, the first practical opportunity to detect or install the Ring1 update is often Wednesday. Devices online outside office hours can update earlier. A calendar date in the service is not the same as the actual restart time on a device.
+
+Read [Deployment timelines](docs/04-deployment-timelines.md) for time-zone conversions, the three active rings, overlapping timers and offline-device scenarios. Read [End-user experience](docs/05-end-user-experience.md) for restart options, notifications and enforcement. 
+
 ## Architecture
 
 ```mermaid

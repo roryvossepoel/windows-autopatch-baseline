@@ -61,6 +61,11 @@ assert [r["qualityGraceDays"] for r in baseline["systemRingSettings"]] == [0, 2]
 assert [r["qualityDeferralDays"] + r["qualityDeadlineDays"] + r["qualityGraceDays"] for r in rings] == [2, 3, 5]
 assert max(2 + 1, 2 + 2) == 4
 assert max(6 + 1, 6 + 2) == 8
+
+# Worked office-hours examples: elapsed hours from the illustrative CET release.
+# Tue 19:00 -> Wed/Thu/Fri 09:00; installation completes one hour later.
+for discovered, installed, grace, expected in ((14, 15, 1, 39), (38, 39, 1, 63), (62, 63, 2, 111), (134, 135, 2, 183)):
+    assert max(discovered + 24, installed + grace * 24) == expected
 for path in ("README.md", "CHANGELOG.md", "CONTRIBUTING.md", "docs/sources.md", "docs/09-other-update-workloads.md", "docs/10-participation.md"):
     assert (ROOT / path).is_file()
 print("Baseline consistency checks passed; detailed policy and tenant validation still required.")

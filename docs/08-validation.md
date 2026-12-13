@@ -22,16 +22,19 @@
 | Q06 | Verify QMR settings | Recovery readiness and approved remediation behavior in isolated lab |
 | T01 | Immediate versus delayed scan/installation | Discovery, restart-pending and effective deadline evidence |
 | T02 | Offline device returns Monday | Countdown starts at actual discovery if never offered before |
+| T03 | Local time zone and publication timing | Record release UTC, device time zone and actual first scan; compare office-hours devices with overnight-online devices; verify daylight saving and weekend behavior |
+| T04 | Compare target compliance date with client enforcement | Separate service-calculated compliance date from actual discovery, installation, grace and effective deadline |
+| T05 | Previously discovered update and weekend power-off | Verify that existing timer is not assumed to reset; observe restart behavior after reconnection |
 | U01 | Notification preference off | Observed notifications, including final warning |
 | U02 | Notification preference on | Initial toast and normal restart suppression behavior |
 | U03 | User schedules restart | Warning and successful completion |
-| U04 | No user restart until enforcement | Final dialog, enforcement during active hours where applicable |
+| U04 | No user restart until enforcement | Approaching-deadline dialog, mandatory 15-minute warning and actual enforcement during active hours where applicable; record timestamps |
 | U05 | Early automatic restart | Observed behavior outside active hours |
 | O01 | Pause and early approval in lab | No new offerings after pause when applicable; audit evidence |
 
 ## Record template
 
-For each test record tenant alias (not real ID), OS build, device type, ring, effective settings, update KB, notification preference, release/offer/discovery/installation/restart timestamps, result and sanitized evidence. Record deviations explicitly.
+For each test record tenant alias (not real ID), OS build, device type, ring, effective settings, update KB, notification preference, time zone, release UTC and local offer/discovery/installation/restart/notification timestamps, result and sanitized evidence. Record deviations explicitly.
 
 ## Publication gates
 

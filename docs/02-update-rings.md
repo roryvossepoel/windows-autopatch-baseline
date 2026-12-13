@@ -34,7 +34,7 @@ The previous draft's assumed early-restart flag, active hours and release schedu
 |---|---|
 | Deferral | Time from release before an automatically approved update becomes eligible for offering. Cloud quality policy takes priority for cloud-managed releases. |
 | Detection | A Windows Update scan discovers an applicable update. Being online does not guarantee immediate discovery. |
-| Deadline | Countdown starts at the initial scan discovery for modern Windows quality deadline policies. The update can install earlier. |
+| Deadline | Time allowed before required installation. For modern Windows 11 quality and feature deadline policies, countdown starts at initial scan discovery; installation can occur sooner. |
 | Grace period | Countdown begins at restart pending, after installation. Provides time for restart management, not a guaranteed restart-free interval. |
 | Auto reboot before deadline (if enabled) | Permits an earlier automatic restart outside active hours, subject to client settings and user scheduling. |
 | Active hours | Protect against ordinary automatic restarts during working hours, but not against an enforced restart after expiry. |
@@ -47,7 +47,7 @@ graceEnd = restartRequired + qualityGrace
 effectiveRestartDeadline = max(deadlineEnd, graceEnd)
 ```
 
-This is the enforcement threshold, not an exact restart appointment. The deadline and grace timers can overlap. A no-restart update does not enter the restart branch.
+This is the enforcement threshold, not an exact restart appointment. The deadline and grace timers can overlap. A no-restart update does not enter the restart branch. Autopatch's calculated target compliance date is a separate reporting concept (release or approval date plus applicable deferral/deadline). It is not the actual device restart timestamp. For plain-language definitions, time-zone-aware examples and separate ring timelines, see [Deployment timelines](04-deployment-timelines.md).
 
 ## CSP mapping
 
