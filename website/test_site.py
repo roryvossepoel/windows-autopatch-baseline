@@ -12,6 +12,9 @@ class Page(HTMLParser):
         super().__init__()
         self.ids = set()
         self.anchors = []
+        self.dialogs = set()
+        self.triggers = []
+        self.scripts = []
         self.rows = []
         self.row = None
         self.cell = None
@@ -20,6 +23,14 @@ class Page(HTMLParser):
         if "id" in attrs:
             assert attrs["id"] not in self.ids
             self.ids.add(attrs["id"])
+        if tag == "dialog":
+            assert attrs.get("id") and attrs.get("aria-labelledby")
+            self.dialogs.add(attrs["id"])
+        if tag == "a" and "data-dialog" in attrs:
+            assert attrs.get("href", "").startswith("https://")
+            self.triggers.append(attrs["data-dialog"])
+        if tag == "script":
+            self.scripts.append(attrs.get("src"))
         if tag == "a" and attrs.get("href", "").startswith("#"):
             self.anchors.append(attrs["href"][1:])
         if tag == "tr":
@@ -40,7 +51,12 @@ class Page(HTMLParser):
 page = Page()
 page.feed(source)
 assert set(page.anchors) <= page.ids
-assert {"group", "rings", "types", "deployment", "schedule", "quality", "additional"} <= page.ids
+assert {"group", "rings", "types", "deployment", "schedule", "quality", "additional", "overview", "policies", "experience", "resources"} <= page.ids
+assert set(page.triggers) == page.dialogs
+assert len(page.dialogs) == 13
+assert page.scripts == ["guide.js"]
+for r in manifest["rings"]:
+    assert [r["name"] + " — " + r["role"], str(r["qualityDeferralDays"]), str(r["qualityDeadlineDays"]), str(r["qualityGraceDays"])] in page.rows
 assert "@@" not in source
 assert "The Ultimate Guide" in source
 assert manifest["baselineVersion"] in source
@@ -49,5 +65,5 @@ assert ["Client update deferrals", "0", "0", "1", "2", "10"] in page.rows
 assert ["Driver update deferrals", "0", "1", "1", "2", "10"] in page.rows
 assert ["Hotpatch", "Enabled", "Enabled", "Enabled"] in page.rows
 assert all(r["qualityPolicy"]["approvals"] is not None for r in manifest["rings"]) or "Approval matrix pending." in source
-assert {p.name for p in (ROOT / "site").iterdir()} == {"index.html", "style.css", ".nojekyll"}
+assert {p.name for p in (ROOT / "site").iterdir()} == {"index.html", "style.css", "guide.js", ".nojekyll"}
 print("Configuration page checks passed.")

@@ -1,6 +1,6 @@
 # Configuration website
 
-The website presents the Intune configuration in order. The reference manifest supplies the setting values; detailed explanations and original Microsoft sources remain in the repository. No framework, package installation or external fonts are required.
+The website presents the Intune configuration in order. The reference manifest supplies the setting values; detailed explanations and original Microsoft sources remain in the repository. No framework, package installation or external fonts are required. The overview includes keyboard-accessible native dialogs for the configuration areas, rings and user experience. Without JavaScript, the links open the detailed GitHub documentation.
 
 ## Local preview
 

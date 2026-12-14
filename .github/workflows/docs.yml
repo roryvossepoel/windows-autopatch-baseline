@@ -36,7 +36,9 @@ jobs:
       - name: Build configuration website
         run: python website/build.py
       - name: Validate generated website
-        run: python website/test_site.py
+        run: |
+          python website/test_site.py
+          node --check website/guide.js
       - name: Verify homepage
         run: |
           test -s site/index.html

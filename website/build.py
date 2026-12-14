@@ -39,6 +39,46 @@ def approval_text(approval):
         return f'Automatic / {approval["deferralDays"]} days'
     return "Manual"
 
+def svg(name):
+    return f'<svg class="icon" aria-hidden="true"><use href="#i-{esc(name)}"/></svg>'
+
+def ring_views(active):
+    cards, dialogs, timing_rows = [], [], []
+    descriptions = {
+        "Ring1": ("Dynamic + IT workstations", "Validate updates on representative, daily-use devices before wider rollout.", "Let Autopatch select regular devices; also assign a representative subset of IT workstations through Assigned group. At least two representative pilot devices should be included.", "blue"),
+        "Ring2": ("Dynamic + business users", "Validate important applications and business workflows during normal use.", "Let Autopatch select regular devices; also assign devices used by application administrators, functional administrators and key users. Participants report suspected regressions immediately.", "teal"),
+        "Ring3": ("Remaining devices", "Roll out approved updates to the remaining production devices.", "Use the remaining percentage of the dynamic pool. No additional assigned group is recommended by default.", "green"),
+    }
+    for r in active:
+        name = r["name"]
+        id_ = name.lower()
+        short, purpose, members, tone = descriptions[name]
+        title = f'{name} — {r["role"]}'
+        cards.append(f'<a class="ring-card {id_}" href="{DOC}/01-architecture.md" data-dialog="{id_}"><span class="ring-icon">{svg("people")}</span><span class="ring-text"><strong>{esc(title)}</strong><small>{esc(short)}</small></span>{svg("arrow")}</a>')
+        values = [("Deferral",r["qualityDeferralDays"]),("Deadline",r["qualityDeadlineDays"]),("Grace period",r["qualityGraceDays"])]
+        metrics = '<div class="metric-grid">' + "".join(f'<div class="metric"><span>{esc(label)}</span><strong>{esc(value)} {"day" if value == 1 else "days"}</strong></div>' for label,value in values) + '</div>'
+        body = (
+            '<dl class="explain-rows">'
+            f'<div><dt>Purpose</dt><dd>{esc(purpose)}</dd></div>'
+            f'<div><dt>Device selection</dt><dd>{esc(members)}</dd></div>'
+            f'<div><dt>Client quality timing</dt><dd>{metrics}</dd></div>'
+            '<div><dt>End-user behavior</dt><dd>Default notifications. Restart scheduling is available when permitted. Windows can enforce a pending restart after the effective deadline; earlier permitted restarts remain possible.</dd></div>'
+            '</dl><p class="note">Dynamic percentages depend on fleet size. The cloud quality approval schedule is separate; see the quality update policy guide.</p>'
+        )
+        dialogs.append(
+            f'<dialog id="{id_}" class="detail-dialog" aria-labelledby="{id_}-title">'
+            f'<div class="dialog-header"><span class="icon-tile {tone}">{svg("people")}</span>'
+            f'<div><p class="dialog-kicker">DEPLOYMENT RING</p><h2 id="{id_}-title">{esc(title)}</h2><p>{esc(short)}</p></div>'
+            f'<form method="dialog"><button class="close-button" aria-label="Close dialog">{svg("close")}</button></form></div>'
+            f'<div class="dialog-body">{body}</div><div class="dialog-footer">'
+            f'<a href="{DOC}/01-architecture.md">View full guidance {svg("external")}</a>'
+            '<form method="dialog"><button class="primary-link">Done</button></form></div></dialog>'
+        )
+        timing_rows.append(f'<tr><th scope="row"><span class="ring-dot {id_}"></span>{esc(title)}</th>' + "".join(f'<td>{esc(value)}</td>' for _,value in values) + '</tr>')
+    timing_head = ["Ring"] + [f'{label} <a data-dialog="timers" href="{DOC}/04-deployment-timelines.md" aria-label="Explain {label.lower()}">{svg("info")}</a>' for label in ("Deferral","Deadline","Grace")]
+    timing_table = '<div class="table-wrap timing-table"><table><thead><tr>' + "".join(f'<th scope="col">{label}</th>' for label in timing_head) + '</tr></thead><tbody>' + "".join(timing_rows) + '</tbody></table></div>'
+    return "".join(cards), "".join(dialogs), timing_table
+
 def build():
     m = json.loads((ROOT / "baseline/windows-quality-updates.json").read_text(encoding="utf-8"))
     active = m["rings"]
@@ -78,7 +118,15 @@ def build():
     for control in extra["proposedControls"]:
         key = control["csp"]
         proposals.append([proposal_labels[key], f'{control["recommendedValue"]} — {proposal_values[key]}'])
+    ring_cards, ring_dialogs, timing_table = ring_views(active)
     replacements = {
+        "ACTIVE_COUNT": str(len(active)),
+        "WORKLOAD_COUNT": str(len(group["enabledUpdateTypes"])),
+        "RING_CARDS": ring_cards,
+        "RING_DIALOGS": ring_dialogs,
+        "TIMING_TABLE": timing_table,
+        "QUALITY_STATUS": "Approvals pending" if pending else "Approval matrix",
+        "QUALITY_STATUS_CLASS": "pending" if pending else "",
         "REPO": REPO, "DOC": DOC, "VERSION": esc(m["baselineVersion"]),
         "GROUP_TABLE": table(["Setting", "Value"], [
             ["Name (example)", group["name"]],
@@ -138,6 +186,7 @@ def build():
     OUT.mkdir()
     (OUT / "index.html").write_text(output, encoding="utf-8")
     shutil.copyfile(ROOT / "website/stylesheets/guide.css", OUT / "style.css")
+    shutil.copyfile(ROOT / "website/guide.js", OUT / "guide.js")
     (OUT / ".nojekyll").touch()
     print(f"Built configuration guide for {m['baselineVersion']}.")
 
