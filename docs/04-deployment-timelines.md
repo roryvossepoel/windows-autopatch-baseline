@@ -5,7 +5,7 @@
 This chapter explains when an update becomes available, when a Windows 11 device has to install it, and when a required restart can be enforced. It also explains why Patch Tuesday is often experienced as Patch Wednesday in European and Asian workplaces.
 
 > [!IMPORTANT]
-> The configured release schedule is not an exact restart appointment for every device. The device's own scan, installation and restart-pending timestamps determine its effective deadline. Cloud quality policy approval and deferral details are still pending confirmation. The worked examples below assume automatic approval with a cloud deferral equal to the observed client deferral. No policy value is changed by these examples.
+> The configured release schedule is not an exact restart appointment for every device. The device's own scan, installation and restart-pending timestamps determine its effective deadline. Routine monthly security approval and cloud deferral details are still pending confirmation. The worked examples below assume automatic approval with a cloud deferral equal to the observed client deferral. QMR is intentionally excluded from these staged examples: its confirmed baseline approval is automatic with zero deferral in every active ring. No policy value is changed by these examples.
 
 ## 1. Understand the terms
 

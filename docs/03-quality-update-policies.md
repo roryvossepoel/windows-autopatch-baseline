@@ -6,26 +6,26 @@ Create a separate cloud quality update policy for each active ring. Assign it to
 
 ## Confirmed policy overview
 
-Three assigned Windows quality update policies are visible, named `Windows Autopatch Quality Update Policy - Windows Autopatch - Ring1`, `Ring2` and `Ring3` (same prefix). Hotpatch is enabled for all three. Exact assigned groups, approval modes and cloud deferral values are not visible in the overview.
+Three assigned Windows quality update policies are visible, named `Windows Autopatch Quality Update Policy - Windows Autopatch - Ring1`, `Ring2` and `Ring3` (same prefix). Hotpatch is enabled for all three. Exact assigned groups and approval details are not visible in the overview. The QMR approval below is a confirmed baseline design decision dated 14 December 2026, not an observed tenant configuration.
 
-## Proposed approval matrix — pending detailed screenshots
+## Quality update policy matrix
 
-The following is retained from the initial draft for review; do not treat these values as confirmed settings.
+Only the QMR approval and observed Hotpatch enablement are confirmed baseline choices here. All other approval values are proposals pending review; do not deploy them as final settings.
 
-| Update category | Ring 1 | Ring 2 | Ring 3 |
-|---|---|---|---|
-| Monthly security updates (B) | Automatic / 0 days | Automatic / 1 day | Automatic / 2 days |
-| Monthly non-security preview (D) | Manual | Manual | Manual |
-| Out-of-band security | Automatic / 0 days | Automatic / 1 day | Automatic / 2 days |
-| Out-of-band non-security | Manual | Manual | Manual |
-| Quick machine recovery | Automatic / 0 days | Automatic / 1 day | Automatic / 2 days |
-| Hotpatch | Allow | Allow | Allow |
+| Update category | Ring1 | Ring2 | Ring3 | Status |
+|---|---|---|---|---|
+| Monthly security updates (B) | Automatic / 0 days | Automatic / 1 day | Automatic / 2 days | Proposed |
+| Monthly non-security preview (D) | Manual | Manual | Manual | Proposed |
+| Out-of-band security | Automatic / 0 days | Automatic / 1 day | Automatic / 2 days | Proposed |
+| Out-of-band non-security | Manual | Manual | Manual | Proposed |
+| Quick machine recovery | Automatically approve / 0 days | Automatically approve / 0 days | Automatically approve / 0 days | Confirmed baseline |
+| Hotpatch | Allow | Allow | Allow | Observed enabled |
 
 Non-security OOB approval is a draft decision: the same manual-review principle as other non-security releases is proposed. Review whether the operational requirement calls for automatic approval instead.
 
 ## Update types
 
-For a standalone explanation of each update type, the release cadence, the normal Hotpatch calendar, the difference between security and non-security OOB updates, and the practical user experience, see [Understanding update types](11-understanding-update-types.md). The approval matrix above is a proposed configuration, not a description of the Microsoft release cycle.
+For a standalone explanation of each update type, the release cadence, the normal Hotpatch calendar, the difference between security and non-security OOB updates, and the practical user experience, see [Understanding update types](11-understanding-update-types.md). The approval matrix above distinguishes confirmed baseline choices from proposed settings; it is not a description of the Microsoft release cycle.
 
 | Type | Typical release cadence | Restart behavior |
 |---|---|---|
@@ -46,7 +46,11 @@ The normal quarterly cadence is a baseline update followed by two hotpatch month
 
 ## Quick machine recovery
 
-Windows Autopatch automatically enables cloud remediation and automatic remediation on enrolled devices. Autopatch takes precedence over local Recovery CSP, GPO and script configuration for these controls; a supplemental Recovery CSP is not required. Approve or pause Microsoft remediation releases in the cloud quality policy. Windows RE readiness and recovery network access must still be verified. A boot-critical incident may justify immediate approval rather than waiting for the staged schedule. Test recovery only in an isolated lab.
+Windows Autopatch automatically enables cloud remediation and automatic remediation on enrolled devices. Autopatch takes precedence over local Recovery CSP, GPO and script configuration for these controls; a supplemental Recovery CSP is not required. Approve or pause Microsoft remediation releases in the cloud quality policy. Windows RE readiness and recovery network access must still be verified. **Required baseline configuration:** Set the Quick machine recovery updates approval method to **Automatically approve** and **Make updates available after** to **0 days** in Ring1, Ring2 and Ring3. These remediations address devices unable to boot normally; deliberately do not introduce a ring-based delay. Zero deferral removes the configured waiting period, not the time needed to detect, download and apply an applicable recovery fix. A suitable Microsoft remediation and working recovery environment/network remain necessary.
+
+If an existing quality update policy uses manual QMR approval, Microsoft requires a replacement policy to change its approval method. Plan a controlled assignment transition and avoid overlapping cloud quality policies. Administrators can still pause a problematic QMR release; pausing does not roll back installed fixes.
+
+Test recovery only in an isolated lab. See [Microsoft Learn — QMR approvals](https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/monitor/windows-autopatch-quick-machine-recovery-updates).
 
 ## Conflicts and exceptions
 

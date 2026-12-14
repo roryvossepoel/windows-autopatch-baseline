@@ -37,6 +37,6 @@ Pause an affected release when supported. A pause prevents further offering but 
 
 ## Exceptions and ownership
 
-Assign a named owner for vulnerability triage, rollout monitoring and incident decisions. Keep exceptions narrow, time-limited, documented and regularly reviewed. Maintain separate designs for shared devices, kiosks and reboot-sensitive workloads. Treat QMR as a recovery workflow.
+Assign a named owner for vulnerability triage, rollout monitoring and incident decisions. Keep exceptions narrow, time-limited, documented and regularly reviewed. Maintain separate designs for shared devices, kiosks and reboot-sensitive workloads. Treat QMR as a recovery workflow, not a routine monthly deployment wave. The baseline uses automatic approval with zero deferral in all three active rings. Monitor published remediations and pause a problematic release if needed. No configured deferral does not guarantee immediate recovery.
 
 Sources: [Quality update management](https://learn.microsoft.com/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview), [Windows release health](https://learn.microsoft.com/windows/release-health/).

@@ -25,7 +25,7 @@ Complete the [readiness and migration checklist](13-readiness-and-migration.md) 
 ## Quality policies
 
 1. Open Intune > Devices > Manage updates > Windows updates > Quality updates.
-2. Create three Windows quality update policies using the [approval matrix](03-quality-update-policies.md) once confirmed. Do not deploy the proposed values before review.
+2. Create three Windows quality update policies using the [approval matrix](03-quality-update-policies.md). For Quick machine recovery updates, choose **Automatically approve** and **Make updates available after: 0 days** in all three. Other proposed approval values require review before deployment. An existing manual approval method cannot be changed in place; create a replacement policy and plan its assignments without conflicts.
 3. Assign one policy to each corresponding generated Autopatch ring device group.
 4. Verify no conflicting policy assignments and inspect actual approvals, release availability and client behavior.
 

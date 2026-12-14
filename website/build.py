@@ -36,7 +36,8 @@ def approval_text(approval):
     if approval is None:
         return "Pending confirmation"
     if approval["mode"] == "automatic":
-        return f'Automatic / {approval["deferralDays"]} days'
+        days = approval["deferralDays"]
+        return f'Automatically approve / {days} {"day" if days == 1 else "days"}'
     return "Manual"
 
 def svg(name):
@@ -101,7 +102,8 @@ def build():
         ("Quick machine recovery", "quickMachineRecovery"),
     ]:
         quality_rows.append([label, *[approval_text((r["qualityPolicy"]["approvals"] or {}).get(key)) for r in active]])
-    pending = any(r["qualityPolicy"]["approvals"] is None for r in active)
+    categories = ("monthlySecurity", "monthlyNonSecurityPreview", "outOfBandSecurity", "outOfBandNonSecurity", "quickMachineRecovery")
+    pending = any((r["qualityPolicy"]["approvals"] or {}).get(key) is None for r in active for key in categories)
     proposal_labels = {
         "Update/AllowTemporaryEnterpriseFeatureControl": "Allow Temporary Enterprise Feature Control",
         "Update/DisableWUfBSafeguards": "Disable safeguards for Feature Updates",
@@ -169,7 +171,7 @@ def build():
             ["Release schedule preset", common["releaseSchedulePreset"] or "Pending confirmation"],
         ]),
         "QUALITY_POLICY_TABLE": table(["Setting", *[r["name"] for r in active]], quality_rows, schedule=True),
-        "APPROVAL_NOTE": '<p class="note"><strong>Approval matrix pending.</strong> Do not deploy unconfirmed approval values. See the draft proposal in the detailed guide.</p>' if pending else "",
+        "APPROVAL_NOTE": '<p class="note"><strong>QMR: automatic approval, 0 days in every active ring.</strong> Recovery fixes have no configured ring-based delay.</p>' + ('<p class="note"><strong>Other approvals pending.</strong> Do not deploy unconfirmed values. See the proposals in the detailed guide.</p>' if pending else ""),
         "ADDITIONAL_TABLE": table(["Settings Catalog setting", "Value", "CSP"], [
             ['Remove access to "Pause updates" feature', "Enabled" if extra["userPauseAccess"]["value"] == 1 else "Disabled", extra["userPauseAccess"]["csp"]],
             ["Remove access to use all Windows Update features", "Disabled" if extra["manualScanAccess"]["value"] == 0 else "Enabled", extra["manualScanAccess"]["csp"]],

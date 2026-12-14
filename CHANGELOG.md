@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0-draft — 2026-12-14
+
+Confirmed automatic approval with zero days deferral for Quick machine recovery updates in Ring1, Ring2 and Ring3. Removed the earlier staggered QMR proposal. Updated the reference manifest, configuration website, guidance and validation checks. Other approval categories remain pending; routine client ring schedules are unchanged. Tenant configuration and recovery behavior have not been validated.
+
 ## 0.4.0-draft — 2026-12-13
 
 Simplified the documentation website to a single configuration-first page generated directly from the reference manifest using Python, HTML and CSS. Removed the Zensical dependency; the detailed Markdown remains available in the repository. Refined the one-page visual design with interactive configuration, ring and explanation dialogs and a compact client timing matrix. No Intune settings changed.

@@ -2,7 +2,7 @@
 
 [Home](../README.md)
 
-**Saved group and release schedules have been observed in Intune; runtime and detailed quality policy tests are pending in v0.4.0 draft.** Reference documentation and local configuration checks are not a substitute for deployment evidence.
+**Saved group and release schedules have been observed in Intune; runtime and detailed quality policy tests are pending in v0.5.0 draft.** Reference documentation and local configuration checks are not a substitute for deployment evidence.
 
 | ID | Test | Expected evidence |
 |---|---|---|
@@ -19,7 +19,7 @@
 | Q03 | Validate .NET Framework handling | Supported releases follow cloud policy; 3.5 follows client settings |
 | Q04 | Validate Hotpatch and quarterly baseline | Eligible vs noneligible device behavior; restart requirements |
 | Q05 | Validate security/non-security OOB approval | Effective approval mode and deferral; no unplanned optional deployment |
-| Q06 | Verify QMR settings | Autopatch-managed enablement, WinRE and recovery connectivity, approved remediation behavior in isolated lab; no competing Recovery CSP |
+| Q06 | Verify QMR settings | Automatically approve and 0 days deferral in Ring1, Ring2 and Ring3; verify effective assignments, Autopatch-managed enablement, WinRE and recovery connectivity; validate remediation behavior in isolated lab; no competing Recovery CSP |
 | T01 | Immediate versus delayed scan/installation | Discovery, restart-pending and effective deadline evidence |
 | T02 | Offline device returns Monday | Countdown starts at actual discovery if never offered before |
 | T03 | Local time zone and publication timing | Record release UTC, device time zone and actual first scan; compare office-hours devices with overnight-online devices; verify daylight saving and weekend behavior |

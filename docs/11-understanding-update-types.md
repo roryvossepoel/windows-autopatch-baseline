@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Update ring settings](02-update-rings.md) · [Quality update policies](03-quality-update-policies.md) · [End-user experience](05-end-user-experience.md)
 
-This chapter explains what Windows Autopatch manages, why the different updates exist, when they become available and what users experience. It describes Microsoft servicing behavior separately from the configuration choices in this baseline. The detailed cloud quality approval matrix is still pending confirmation; see [Quality update policies](03-quality-update-policies.md).
+This chapter explains what Windows Autopatch manages, why the different updates exist, when they become available and what users experience. It describes Microsoft servicing behavior separately from the configuration choices in this baseline. QMR approval is a confirmed baseline design choice; the remaining detailed cloud quality approvals are pending confirmation; see [Quality update policies](03-quality-update-policies.md).
 
 ## Start here: three different concepts
 
@@ -180,7 +180,7 @@ flowchart LR
 
 **What users experience:** An affected device is already unable to start normally. Recovery may be automatic or require user/IT intervention according to configuration and available network access. The device restarts after applying remediation; recovery is best effort, not guaranteed.
 
-**Baseline context:** Approval settings are still pending confirmation. Verify WinRE and recovery connectivity separately; do not deploy competing Recovery CSP settings. Test boot-failure recovery in an isolated lab.
+**Baseline context:** Automatically approve QMR updates with 0 days deferral in all three active rings. Recovery fixes should not wait for routine deployment waves. Applicability, recovery connectivity and the availability of a Microsoft remediation still determine recovery success. Verify WinRE separately; do not deploy competing Recovery CSP settings. Test boot-failure recovery in an isolated lab.
 
 References: [Quick machine recovery](https://learn.microsoft.com/en-us/windows/configuration/quick-machine-recovery/), [QMR updates in Windows Autopatch](https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/monitor/windows-autopatch-quick-machine-recovery-updates).
 

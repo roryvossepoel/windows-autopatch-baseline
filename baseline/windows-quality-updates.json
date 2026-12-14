@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "baselineVersion": "0.4.0-draft",
+  "baselineVersion": "0.5.0-draft",
   "status": "draft-configuration-partially-confirmed",
   "referenceOnly": true,
   "scope": "Managed Windows 11 information-worker devices",
@@ -57,7 +57,12 @@
         "name": "Windows Autopatch Quality Update Policy - Windows Autopatch - Ring1",
         "assigned": true,
         "hotpatchEnabled": true,
-        "approvals": null,
+        "approvals": {
+          "quickMachineRecovery": {
+            "mode": "automatic",
+            "deferralDays": 0
+          }
+        },
         "proposedApprovals": {
           "monthlySecurity": {
             "mode": "automatic",
@@ -72,10 +77,6 @@
           },
           "outOfBandNonSecurity": {
             "mode": "manual"
-          },
-          "quickMachineRecovery": {
-            "mode": "automatic",
-            "deferralDays": 0
           }
         }
       },
@@ -98,7 +99,12 @@
         "name": "Windows Autopatch Quality Update Policy - Windows Autopatch - Ring2",
         "assigned": true,
         "hotpatchEnabled": true,
-        "approvals": null,
+        "approvals": {
+          "quickMachineRecovery": {
+            "mode": "automatic",
+            "deferralDays": 0
+          }
+        },
         "proposedApprovals": {
           "monthlySecurity": {
             "mode": "automatic",
@@ -113,10 +119,6 @@
           },
           "outOfBandNonSecurity": {
             "mode": "manual"
-          },
-          "quickMachineRecovery": {
-            "mode": "automatic",
-            "deferralDays": 1
           }
         }
       },
@@ -139,7 +141,12 @@
         "name": "Windows Autopatch Quality Update Policy - Windows Autopatch - Ring3",
         "assigned": true,
         "hotpatchEnabled": true,
-        "approvals": null,
+        "approvals": {
+          "quickMachineRecovery": {
+            "mode": "automatic",
+            "deferralDays": 0
+          }
+        },
         "proposedApprovals": {
           "monthlySecurity": {
             "mode": "automatic",
@@ -154,10 +161,6 @@
           },
           "outOfBandNonSecurity": {
             "mode": "manual"
-          },
-          "quickMachineRecovery": {
-            "mode": "automatic",
-            "deferralDays": 2
           }
         }
       },
@@ -420,6 +423,17 @@
     "autoRemediation": "Automatically enabled on Autopatch-enrolled devices",
     "supplementaryRecoveryCspRequired": false,
     "approvalOwner": "Windows quality update policy",
-    "source": "https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/manage/windows-autopatch-quick-machine-recovery-updates"
+    "source": "https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/manage/windows-autopatch-quick-machine-recovery-updates",
+    "baselineApproval": {
+      "mode": "automatic",
+      "deferralDays": 0,
+      "appliesTo": [
+        "Ring1",
+        "Ring2",
+        "Ring3"
+      ],
+      "status": "Confirmed baseline design choice; tenant configuration and recovery behavior validation pending",
+      "decisionDate": "2026-12-14"
+    }
   }
 }

@@ -6,7 +6,7 @@ An independent, living reference guide for Windows Autopatch, Windows Update man
 
 The repository retains its baseline name. The Ultimate Guide is the broader documentation concept; the versioned baseline remains its implementation reference.
 
-> **Status: v0.4.0 draft — group and release schedule configuration observed in Intune; quality approval details and client behavior pending.** An independent community baseline, not an official Microsoft standard. Review the [validation plan](docs/08-validation.md) before deploying.
+> **Status: v0.5.0 draft — group and release schedules observed in Intune; QMR approval confirmed as a baseline design choice; other cloud approvals and client behavior pending.** An independent community baseline, not an official Microsoft standard. Review the [validation plan](docs/08-validation.md) before deploying.
 
 ## At a glance
 
@@ -27,7 +27,7 @@ Three active rings are standard; their percentages are not. Let Autopatch distri
 
 The captured example shows 5/15/80 with no assigned groups and zero approximate devices in each ring. This is an example, not a mandatory split. Test and Last remain unused.
 
-Three separate Windows quality update policies are assigned, one named for each active ring, with Hotpatch enabled. Approval modes, cloud deferrals and exact group assignments await detailed evidence. The client ring deferrals above are not confirmed cloud quality deferrals.
+Three separate Windows quality update policies are assigned, one named for each active ring, with Hotpatch enabled. Quick machine recovery (QMR) updates must be automatically approved with **0 days deferral in all three active rings**. Recovery fixes are intentionally not staged behind routine quality update waves. Other approval modes, cloud deferrals and exact group assignments await detailed evidence. The client ring deferrals above are not confirmed cloud quality deferrals. See [Quality update policies](docs/03-quality-update-policies.md).
 
 ## Update types
 

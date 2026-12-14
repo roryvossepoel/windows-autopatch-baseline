@@ -64,6 +64,14 @@ assert "Test (unused)" in source and "Last (unused)" in source
 assert ["Client update deferrals", "0", "0", "1", "2", "10"] in page.rows
 assert ["Driver update deferrals", "0", "1", "1", "2", "10"] in page.rows
 assert ["Hotpatch", "Enabled", "Enabled", "Enabled"] in page.rows
-assert all(r["qualityPolicy"]["approvals"] is not None for r in manifest["rings"]) or "Approval matrix pending." in source
+assert ["Quick machine recovery", "Automatically approve / 0 days", "Automatically approve / 0 days", "Automatically approve / 0 days"] in page.rows
+categories = ("monthlySecurity", "monthlyNonSecurityPreview", "outOfBandSecurity", "outOfBandNonSecurity", "quickMachineRecovery")
+if any((r["qualityPolicy"]["approvals"] or {}).get(k) is None for r in manifest["rings"] for k in categories):
+    assert "Other approvals pending." in source
+for label, key in [("Monthly security (B)", "monthlySecurity"), ("Non-security preview (D)", "monthlyNonSecurityPreview"), ("Security OOB", "outOfBandSecurity"), ("Non-security OOB", "outOfBandNonSecurity")]:
+    row = next(r for r in page.rows if r[0] == label)
+    for i, ring in enumerate(manifest["rings"], start=1):
+        if (ring["qualityPolicy"]["approvals"] or {}).get(key) is None:
+            assert row[i] == "Pending confirmation"
 assert {p.name for p in (ROOT / "site").iterdir()} == {"index.html", "style.css", "guide.js", ".nojekyll"}
 print("Configuration page checks passed.")

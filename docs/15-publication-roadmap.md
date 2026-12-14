@@ -12,7 +12,7 @@ Every setting should have a policy owner, exact UI name, effective value, scope,
 
 | Priority | Work item | Acceptance criterion |
 |---|---|---|
-| P0 | Cloud quality update policies | Capture exact approvals and deferrals for monthly B, optional previews, both OOB categories, QMR and Hotpatch across all active rings. Resolve contradictions in the draft; no unconfirmed values in the final configuration matrix. |
+| P0 | Cloud quality update policies | Capture remaining exact approvals and deferrals for monthly B, optional previews and both OOB categories. Verify the observed Hotpatch enablement and the confirmed QMR automatic approval / 0 days deferral in all active rings. Resolve contradictions in the draft; no unconfirmed values in the final configuration matrix. |
 | P0 | Complete generated policy inventory | Record effective Autopatch ring settings, early reboot flags, active hours, optional-content controls and additional Settings Catalog ownership. |
 | P0 | Office and Edge | Confirm Office deferral/deadline/notification configuration and Edge channel/relaunch policy ownership. |
 | P0 | Real client validation | Test required-restart B release, Hotpatch, baseline month, notification preference on/off, manual scans, administrative pause and offline return; collect original sanitized screenshots. |

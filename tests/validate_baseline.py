@@ -57,7 +57,15 @@ assert [r["qualityDeadlineDays"] for r in rings] == [1, 1, 1]
 assert [r["qualityGraceDays"] for r in rings] == [1, 1, 2]
 assert all(r["featureDeferralDays"] == 0 and r["featureDeadlineDays"] == 5 for r in rings)
 assert [r["featureGraceDays"] for r in rings] == [1, 1, 2]
-assert all(r["qualityPolicy"]["hotpatchEnabled"] and r["qualityPolicy"]["approvals"] is None for r in rings)
+assert all(r["qualityPolicy"]["hotpatchEnabled"] for r in rings)
+for r in rings:
+    approval = r["qualityPolicy"]["approvals"]
+    assert approval["quickMachineRecovery"] == {"mode": "automatic", "deferralDays": 0}
+    assert "quickMachineRecovery" not in r["qualityPolicy"]["proposedApprovals"]
+    assert not set(approval).intersection(r["qualityPolicy"]["proposedApprovals"])
+assert baseline["qmrServiceBehavior"]["baselineApproval"]["mode"] == "automatic"
+assert baseline["qmrServiceBehavior"]["baselineApproval"]["deferralDays"] == 0
+assert baseline["qmrServiceBehavior"]["baselineApproval"]["appliesTo"] == [r["name"] for r in rings]
 assert [r["name"] for r in baseline["systemRingSettings"]] == ["Test", "Last"]
 assert [r["qualityDeferralDays"] for r in baseline["systemRingSettings"]] == [0, 10]
 assert [r["driverDeferralDays"] for r in baseline["systemRingSettings"]] == [0, 10]
